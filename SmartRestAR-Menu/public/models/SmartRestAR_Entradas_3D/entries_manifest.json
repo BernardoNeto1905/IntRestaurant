@@ -1,0 +1,288 @@
+{
+    "project": "SmartRest-AR",
+    "category": "Entradas",
+    "coordinate_system": "Z-up",
+    "data_origin": "synthetic_demo",
+    "dishes": [
+        {
+            "dish_id": "DISH001",
+            "dish_name": "Bruschetta de Tomate e Manjericão",
+            "model": "dishes/DISH001_bruschetta_de_tomate_e_manjericao.glb",
+            "ingredients": [
+                {
+                    "name": "Pão",
+                    "model": "ingredients/pao.glb",
+                    "quantity_per_serving": 80.4,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Tomate",
+                    "model": "ingredients/tomate.glb",
+                    "quantity_per_serving": 61.6,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Manjericão",
+                    "model": "ingredients/manjericao.glb",
+                    "quantity_per_serving": 72.2,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Azeite",
+                    "model": "ingredients/azeite.glb",
+                    "quantity_per_serving": 39.7,
+                    "unit": "ml",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH002",
+            "dish_name": "Cogumelos Recheados",
+            "model": "dishes/DISH002_cogumelos_recheados.glb",
+            "ingredients": [
+                {
+                    "name": "Cogumelos",
+                    "model": "ingredients/cogumelos.glb",
+                    "quantity_per_serving": 122.4,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Queijo creme",
+                    "model": "ingredients/queijo_creme.glb",
+                    "quantity_per_serving": 28.7,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Alho",
+                    "model": "ingredients/alho.glb",
+                    "quantity_per_serving": 14.6,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Salsa",
+                    "model": "ingredients/salsa.glb",
+                    "quantity_per_serving": 75.3,
+                    "unit": "g",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH003",
+            "dish_name": "Camarão ao Alho",
+            "model": "dishes/DISH003_camarao_ao_alho.glb",
+            "ingredients": [
+                {
+                    "name": "Camarão",
+                    "model": "ingredients/camarao.glb",
+                    "quantity_per_serving": 52.9,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Alho",
+                    "model": "ingredients/alho.glb",
+                    "quantity_per_serving": 95.3,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Limão",
+                    "model": "ingredients/limao.glb",
+                    "quantity_per_serving": 64.0,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Azeite",
+                    "model": "ingredients/azeite.glb",
+                    "quantity_per_serving": 153.9,
+                    "unit": "ml",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH004",
+            "dish_name": "Croquetes de Vitela",
+            "model": "dishes/DISH004_croquetes_de_vitela.glb",
+            "ingredients": [
+                {
+                    "name": "Vitela",
+                    "model": "ingredients/vitela.glb",
+                    "quantity_per_serving": 33.4,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Leite",
+                    "model": "ingredients/leite.glb",
+                    "quantity_per_serving": 103.7,
+                    "unit": "ml",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Farinha",
+                    "model": "ingredients/farinha.glb",
+                    "quantity_per_serving": 33.8,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Ovo",
+                    "model": "ingredients/ovo.glb",
+                    "quantity_per_serving": 1.29,
+                    "unit": "un",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Mostarda",
+                    "model": "ingredients/mostarda.glb",
+                    "quantity_per_serving": 43.4,
+                    "unit": "g",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH005",
+            "dish_name": "Sopa de Legumes",
+            "model": "dishes/DISH005_sopa_de_legumes.glb",
+            "ingredients": [
+                {
+                    "name": "Cenoura",
+                    "model": "ingredients/cenoura.glb",
+                    "quantity_per_serving": 105.0,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Batata",
+                    "model": "ingredients/batata.glb",
+                    "quantity_per_serving": 172.4,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Courgette",
+                    "model": "ingredients/courgette.glb",
+                    "quantity_per_serving": 45.7,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Cebola",
+                    "model": "ingredients/cebola.glb",
+                    "quantity_per_serving": 101.8,
+                    "unit": "g",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH006",
+            "dish_name": "Salada Caprese",
+            "model": "dishes/DISH006_salada_caprese.glb",
+            "ingredients": [
+                {
+                    "name": "Tomate",
+                    "model": "ingredients/tomate.glb",
+                    "quantity_per_serving": 62.6,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Mozzarella",
+                    "model": "ingredients/mozzarella.glb",
+                    "quantity_per_serving": 23.9,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Manjericão",
+                    "model": "ingredients/manjericao.glb",
+                    "quantity_per_serving": 169.8,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Azeite",
+                    "model": "ingredients/azeite.glb",
+                    "quantity_per_serving": 90.6,
+                    "unit": "ml",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH007",
+            "dish_name": "Pimentos Padrón",
+            "model": "dishes/DISH007_pimentos_padron.glb",
+            "ingredients": [
+                {
+                    "name": "Pimentos",
+                    "model": "ingredients/pimentos.glb",
+                    "quantity_per_serving": 34.1,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Azeite",
+                    "model": "ingredients/azeite.glb",
+                    "quantity_per_serving": 148.1,
+                    "unit": "ml",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Sal",
+                    "model": "ingredients/sal.glb",
+                    "quantity_per_serving": 148.3,
+                    "unit": "g",
+                    "default_enabled": true
+                }
+            ]
+        },
+        {
+            "dish_id": "DISH008",
+            "dish_name": "Tábua de Queijos",
+            "model": "dishes/DISH008_tabua_de_queijos.glb",
+            "ingredients": [
+                {
+                    "name": "Queijo curado",
+                    "model": "ingredients/queijo_curado.glb",
+                    "quantity_per_serving": 13.0,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Queijo de cabra",
+                    "model": "ingredients/queijo_de_cabra.glb",
+                    "quantity_per_serving": 73.3,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Compota",
+                    "model": "ingredients/compota.glb",
+                    "quantity_per_serving": 18.8,
+                    "unit": "g",
+                    "default_enabled": true
+                },
+                {
+                    "name": "Pão",
+                    "model": "ingredients/pao.glb",
+                    "quantity_per_serving": 137.8,
+                    "unit": "g",
+                    "default_enabled": true
+                }
+            ]
+        }
+    ]
+}

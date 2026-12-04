@@ -1,0 +1,275 @@
+
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10110f" />
+
+  <meta
+    name="description"
+    content="Explora o menu SmartRest AR e descobre os pratos em 3D."
+  />
+
+  <title>SmartRest AR | Menu Digital</title>
+
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+  </script>
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="navbar">
+      <a class="brand" href="#">
+        <span class="brand-icon">S</span>
+        <span>smartrest<span class="brand-accent">.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#menu" class="active">Menu</a>
+        <a href="#sobre">Experiência</a>
+      </nav>
+
+      <a href="#menu" class="nav-button">
+        Explorar menu <span>↗</span>
+      </a>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">
+            <span class="status-dot"></span>
+            UMA NOVA EXPERIÊNCIA À MESA
+          </span>
+
+          <h1>
+            O teu próximo prato.<br />
+            <span>Agora em 3D.</span>
+          </h1>
+
+          <p>
+            Descobre os nossos pratos de uma forma completamente diferente.
+            Explora os ingredientes, conhece cada detalhe e visualiza
+            a tua próxima refeição em três dimensões.
+          </p>
+
+          <a href="#menu" class="primary-button">
+            Explorar menu <span>↓</span>
+          </a>
+
+          <div class="hero-note">
+            <span class="note-icon">✦</span>
+            Uma experiência digital pensada para ti.
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1000&q=85"
+              alt="Prato de massa"
+            />
+
+            <div class="image-overlay"></div>
+
+            <div class="floating-label">
+              <span class="floating-icon">✧</span>
+              <div>
+                <strong>Descobre em 3D</strong>
+                <small>Uma nova forma de explorar</small>
+              </div>
+            </div>
+
+            <div class="image-number">SMARTREST / AR</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-section" id="menu">
+
+        <div class="menu-intro">
+          <div>
+            <span class="eyebrow">O NOSSO MENU</span>
+            <h2>Escolhe o que te <span>apetece.</span></h2>
+            <p>
+              Desde entradas a sobremesas, encontra o prato ideal
+              e descobre tudo o que tem para oferecer.
+            </p>
+          </div>
+
+          <div class="menu-stat">
+            <strong id="dish-count">00</strong>
+            <span>pratos disponíveis</span>
+          </div>
+        </div>
+
+        <div class="menu-controls">
+          <div class="menu-controls-top">
+            <div>
+              <span class="controls-label">EXPLORAR POR CATEGORIA</span>
+              <div class="categories" id="categories"></div>
+            </div>
+
+            <label class="search-box">
+              <span>⌕</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Pesquisar prato ou ingrediente..."
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="menu-results">
+          <div class="results-heading">
+            <h3>Os nossos pratos</h3>
+            <span>Descobre a nossa seleção</span>
+          </div>
+
+          <div class="dish-grid" id="dish-grid"></div>
+
+          <div class="empty-state hidden" id="empty-state">
+            <span>⌕</span>
+            <h3>Não encontrámos resultados</h3>
+            <p>
+              Experimenta outra pesquisa ou seleciona uma categoria diferente.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="experience-section" id="sobre">
+        <div class="experience-icon">✧</div>
+
+        <div class="experience-content">
+          <span class="eyebrow">SMARTREST AR EXPERIENCE</span>
+
+          <h2>
+            Não te limites a olhar.<br />
+            <span>Explora cada detalhe.</span>
+          </h2>
+
+          <p>
+            Visualiza os pratos em 3D, explora os seus ingredientes
+            e descobre uma nova forma de conhecer o que vais comer.
+            A realidade aumentada é o próximo passo.
+          </p>
+        </div>
+
+        <div class="experience-tag">
+          <span>3D</span>
+          <span class="tag-plus">+</span>
+          <span>AR</span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#">
+        <span class="brand-icon">S</span>
+        <span>smartrest<span class="brand-accent">.</span></span>
+      </a>
+
+      <span>Uma nova experiência à mesa.</span>
+      <span>© 2026 SmartRest AR</span>
+    </footer>
+
+    <!-- MODAL DO PRATO -->
+    <div
+      class="modal hidden"
+      id="dish-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+
+      <div class="modal-content">
+
+        <button
+          class="modal-close"
+          id="modal-close"
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+
+        <div class="modal-visual">
+
+          <img
+            id="modal-image"
+            class="modal-image"
+            src=""
+            alt=""
+          />
+
+          <div
+            id="modal-viewer"
+            class="modal-viewer hidden"
+          >
+            <model-viewer
+              id="dish-model-viewer"
+              alt="Modelo 3D do prato"
+              camera-controls
+              auto-rotate
+              shadow-intensity="1"
+              exposure="1"
+              ar
+              ar-modes="scene-viewer webxr quick-look"
+              ar-placement="table"
+              ar-scale="fixed"
+            >
+              <button
+                slot="ar-button"
+                class="ar-button"
+                type="button"
+              >
+                ✧ Ver em realidade aumentada
+              </button>
+            </model-viewer>
+          </div>
+
+        </div>
+
+        <div class="modal-info">
+
+          <span class="eyebrow" id="modal-category"></span>
+
+          <h2 id="modal-title"></h2>
+
+          <p id="modal-description"></p>
+
+          <p id="ar-device-info" class="ar-device-info"></p>
+
+          <div class="modal-bottom">
+            <strong id="modal-price"></strong>
+
+            <button
+              type="button"
+              class="view-3d-button"
+              id="view-3d-button"
+            >
+              Ver em 3D <span>✧</span>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

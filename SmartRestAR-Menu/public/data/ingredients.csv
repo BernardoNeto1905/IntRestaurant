@@ -1,0 +1,114 @@
+﻿ingredient_id,ingredient_name,base_unit,estimated_unit_cost_eur,allergen_tags_estimated,storage_type,data_origin
+ING001,Abacate,g,0.004,,seco,synthetic_demo
+ING002,Alecrim,g,0.004,,seco,synthetic_demo
+ING003,Alface,g,0.005,,fresco,synthetic_demo
+ING004,Alho,g,0.004,,seco,synthetic_demo
+ING005,Amêijoa,g,0.02,moluscos,fresco,synthetic_demo
+ING006,Arroz,g,0.004,,seco,synthetic_demo
+ING007,Arroz de risotto,g,0.004,,seco,synthetic_demo
+ING008,Atum,g,0.004,peixe,seco,synthetic_demo
+ING009,Azeite,ml,0.006,,seco,synthetic_demo
+ING010,Azeitonas,g,0.004,,seco,synthetic_demo
+ING011,Açúcar,g,0.004,,seco,synthetic_demo
+ING012,Bacalhau,g,0.005,peixe,fresco,synthetic_demo
+ING013,Bacon,g,0.012,,frio,synthetic_demo
+ING014,Banana,g,0.005,,fresco,synthetic_demo
+ING015,Batata,g,0.005,,fresco,synthetic_demo
+ING016,Batata palha,g,0.004,,seco,synthetic_demo
+ING017,Batata-doce,g,0.005,,fresco,synthetic_demo
+ING018,Baunilha,g,0.004,,seco,synthetic_demo
+ING019,Beringela,g,0.004,,seco,synthetic_demo
+ING020,Bife da vazia,g,0.025,,fresco,synthetic_demo
+ING021,Bolacha,g,0.004,,seco,synthetic_demo
+ING022,Borrego,g,0.026,,fresco,synthetic_demo
+ING023,Brócolos,g,0.005,,fresco,synthetic_demo
+ING024,Bulgur,g,0.004,glúten,seco,synthetic_demo
+ING025,Café,g,0.004,,seco,synthetic_demo
+ING026,Caldo de legumes,g,0.004,,seco,synthetic_demo
+ING027,Camarão,g,0.035,crustáceos,fresco,synthetic_demo
+ING028,Canela,g,0.004,,seco,synthetic_demo
+ING029,Caril,g,0.004,,seco,synthetic_demo
+ING030,Carne de vaca,g,0.005,,fresco,synthetic_demo
+ING031,Cebola,g,0.005,,fresco,synthetic_demo
+ING032,Cenoura,g,0.005,,fresco,synthetic_demo
+ING033,Chocolate,g,0.004,,seco,synthetic_demo
+ING034,Chá preto,g,0.004,,seco,synthetic_demo
+ING035,Cogumelos,g,0.005,,fresco,synthetic_demo
+ING036,Compota,g,0.004,,seco,synthetic_demo
+ING037,Courgette,g,0.005,,fresco,synthetic_demo
+ING038,Couscous,g,0.004,glúten,seco,synthetic_demo
+ING039,Croutons,g,0.004,glúten,seco,synthetic_demo
+ING040,Dourada,g,0.005,peixe,fresco,synthetic_demo
+ING041,Ervilhas,g,0.004,,seco,synthetic_demo
+ING042,Espinafres,g,0.005,,fresco,synthetic_demo
+ING043,Farinha,g,0.004,glúten,seco,synthetic_demo
+ING044,Feijão preto,g,0.004,,seco,synthetic_demo
+ING045,Feijão-verde,g,0.004,,seco,synthetic_demo
+ING046,Fiambre,g,0.012,,frio,synthetic_demo
+ING047,Frango,g,0.005,,fresco,synthetic_demo
+ING048,Frutos vermelhos,g,0.004,,seco,synthetic_demo
+ING049,Gelatina,g,0.004,,seco,synthetic_demo
+ING050,Gorgonzola,g,0.012,leite,frio,synthetic_demo
+ING051,Grão-de-bico,g,0.004,,seco,synthetic_demo
+ING052,Hortelã,g,0.004,,seco,synthetic_demo
+ING053,Iogurte,g,0.012,leite,frio,synthetic_demo
+ING054,Laranja,g,0.005,,fresco,synthetic_demo
+ING055,Leite,ml,0.012,leite,frio,synthetic_demo
+ING056,Leite de coco,g,0.004,,seco,synthetic_demo
+ING057,Limão,g,0.005,,fresco,synthetic_demo
+ING058,Lombo de porco,g,0.005,,fresco,synthetic_demo
+ING059,Maionese,g,0.012,ovo,frio,synthetic_demo
+ING060,Malagueta,g,0.004,,seco,synthetic_demo
+ING061,Manga,g,0.005,,fresco,synthetic_demo
+ING062,Manjericão,g,0.005,,fresco,synthetic_demo
+ING063,Manteiga,g,0.012,leite,frio,synthetic_demo
+ING064,Mascarpone,g,0.012,leite,frio,synthetic_demo
+ING065,Massa,g,0.004,glúten,seco,synthetic_demo
+ING066,Massa de pizza,g,0.004,glúten,seco,synthetic_demo
+ING067,Massa para lasanha,g,0.004,glúten,seco,synthetic_demo
+ING068,Massa para tarte,g,0.004,,seco,synthetic_demo
+ING069,Maçã,g,0.005,,fresco,synthetic_demo
+ING070,Mel,g,0.004,,seco,synthetic_demo
+ING071,Milho,g,0.004,,seco,synthetic_demo
+ING072,Molho César,g,0.012,ovo;peixe;leite,frio,synthetic_demo
+ING073,Molho barbecue,g,0.004,,seco,synthetic_demo
+ING074,Molho de soja,ml,0.004,soja;glúten,seco,synthetic_demo
+ING075,Mostarda,g,0.004,mostarda,seco,synthetic_demo
+ING076,Mozzarella,g,0.012,leite,frio,synthetic_demo
+ING077,Natas,ml,0.012,leite,frio,synthetic_demo
+ING078,Nozes,g,0.004,frutos de casca rija,seco,synthetic_demo
+ING079,Ovo,un,0.012,ovo,frio,synthetic_demo
+ING080,Palitos la reine,g,0.004,glúten;ovo,seco,synthetic_demo
+ING081,Parmesão,g,0.012,leite,frio,synthetic_demo
+ING082,Peito de pato,g,0.022,,fresco,synthetic_demo
+ING083,Peixe misto,g,0.005,peixe,fresco,synthetic_demo
+ING084,Pepino,g,0.005,,fresco,synthetic_demo
+ING085,Pepperoni,g,0.012,,frio,synthetic_demo
+ING086,Pera,g,0.005,,fresco,synthetic_demo
+ING087,Pescada,g,0.005,peixe,fresco,synthetic_demo
+ING088,Pimentos,g,0.005,,fresco,synthetic_demo
+ING089,Pinhões,g,0.004,frutos de casca rija,seco,synthetic_demo
+ING090,Polvo,g,0.03,moluscos,fresco,synthetic_demo
+ING091,Presunto,g,0.012,,frio,synthetic_demo
+ING092,Pão,g,0.004,glúten,seco,synthetic_demo
+ING093,Pão de hambúrguer,un,0.004,,seco,synthetic_demo
+ING094,Pão ralado,g,0.004,glúten,seco,synthetic_demo
+ING095,Pêssego,g,0.005,,fresco,synthetic_demo
+ING096,Queijo,g,0.012,leite,frio,synthetic_demo
+ING097,Queijo creme,g,0.012,leite,frio,synthetic_demo
+ING098,Queijo curado,g,0.012,leite,frio,synthetic_demo
+ING099,Queijo de cabra,g,0.012,leite,frio,synthetic_demo
+ING100,Queijo feta,g,0.012,leite,frio,synthetic_demo
+ING101,Quinoa,g,0.004,,seco,synthetic_demo
+ING102,Ravioli,g,0.004,glúten;ovo,seco,synthetic_demo
+ING103,Ricotta,g,0.012,leite,frio,synthetic_demo
+ING104,Rúcula,g,0.005,,fresco,synthetic_demo
+ING105,Sal,g,0.004,,seco,synthetic_demo
+ING106,Salmão,g,0.025,peixe,fresco,synthetic_demo
+ING107,Salsa,g,0.005,,fresco,synthetic_demo
+ING108,Sésamo,g,0.004,sésamo,seco,synthetic_demo
+ING109,Tofu,g,0.012,soja,frio,synthetic_demo
+ING110,Tomate,g,0.005,,fresco,synthetic_demo
+ING111,Tortilha de milho,g,0.004,,seco,synthetic_demo
+ING112,Vitela,g,0.005,,fresco,synthetic_demo
+ING113,Água,ml,0.0001,,seco,synthetic_demo

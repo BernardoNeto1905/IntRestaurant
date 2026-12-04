@@ -1,0 +1,57 @@
+﻿file,column,description
+dishes.csv,dish_id,Identificador único do prato.
+dishes.csv,dish_name,Campo sintético; consultar README.txt.
+dishes.csv,category,Campo sintético; consultar README.txt.
+dishes.csv,description,Campo sintético; consultar README.txt.
+dishes.csv,price_eur,Preço ilustrativo por dose em euros.
+dishes.csv,estimated_kcal_per_serving,Estimativa ilustrativa de kcal por dose.
+dishes.csv,allergen_tags_estimated,Alergénios estimados separados por ponto e vírgula.
+dishes.csv,availability_status,Campo sintético; consultar README.txt.
+dishes.csv,serving_size_description,Campo sintético; consultar README.txt.
+dishes.csv,image_path,Caminho previsto da imagem dentro de public.
+dishes.csv,model_3d_path,Caminho previsto do modelo GLB dentro de public.
+dishes.csv,data_origin,Campo sintético; consultar README.txt.
+ingredients.csv,ingredient_id,Identificador único do ingrediente.
+ingredients.csv,ingredient_name,Campo sintético; consultar README.txt.
+ingredients.csv,base_unit,Campo sintético; consultar README.txt.
+ingredients.csv,estimated_unit_cost_eur,Campo sintético; consultar README.txt.
+ingredients.csv,allergen_tags_estimated,Alergénios estimados separados por ponto e vírgula.
+ingredients.csv,storage_type,Campo sintético; consultar README.txt.
+ingredients.csv,data_origin,Campo sintético; consultar README.txt.
+dish_ingredients.csv,dish_id,Identificador único do prato.
+dish_ingredients.csv,ingredient_id,Identificador único do ingrediente.
+dish_ingredients.csv,quantity_per_serving,Quantidade ilustrativa do ingrediente por dose.
+dish_ingredients.csv,unit,Campo sintético; consultar README.txt.
+dish_ingredients.csv,line_number,Campo sintético; consultar README.txt.
+dish_ingredients.csv,estimated_line_cost_eur,Campo sintético; consultar README.txt.
+dish_ingredients.csv,data_origin,Campo sintético; consultar README.txt.
+inventory.csv,inventory_id,Campo sintético; consultar README.txt.
+inventory.csv,ingredient_id,Identificador único do ingrediente.
+inventory.csv,current_stock_quantity,Campo sintético; consultar README.txt.
+inventory.csv,unit,Campo sintético; consultar README.txt.
+inventory.csv,reorder_threshold_quantity,Campo sintético; consultar README.txt.
+inventory.csv,target_stock_quantity,Campo sintético; consultar README.txt.
+inventory.csv,last_updated_date,Campo sintético; consultar README.txt.
+inventory.csv,data_origin,Campo sintético; consultar README.txt.
+ingredient_batches.csv,batch_id,Campo sintético; consultar README.txt.
+ingredient_batches.csv,ingredient_id,Identificador único do ingrediente.
+ingredient_batches.csv,quantity_remaining,Campo sintético; consultar README.txt.
+ingredient_batches.csv,unit,Campo sintético; consultar README.txt.
+ingredient_batches.csv,received_date,Campo sintético; consultar README.txt.
+ingredient_batches.csv,expiry_date,Data sintética de validade do lote.
+ingredient_batches.csv,unit_cost_eur,Campo sintético; consultar README.txt.
+ingredient_batches.csv,supplier_code,Campo sintético; consultar README.txt.
+ingredient_batches.csv,data_origin,Campo sintético; consultar README.txt.
+sales_history.csv,sales_date,Campo sintético; consultar README.txt.
+sales_history.csv,dish_id,Identificador único do prato.
+sales_history.csv,quantity_sold,Quantidade sintética vendida nesse dia.
+sales_history.csv,unit_price_eur,Campo sintético; consultar README.txt.
+sales_history.csv,gross_revenue_eur,Campo sintético; consultar README.txt.
+sales_history.csv,channel,Campo sintético; consultar README.txt.
+sales_history.csv,data_origin,Campo sintético; consultar README.txt.
+dish_assets.csv,dish_id,Identificador único do prato.
+dish_assets.csv,image_path,Caminho previsto da imagem dentro de public.
+dish_assets.csv,model_3d_path,Caminho previsto do modelo GLB dentro de public.
+dish_assets.csv,image_status,Campo sintético; consultar README.txt.
+dish_assets.csv,model_3d_status,Campo sintético; consultar README.txt.
+dish_assets.csv,asset_license,Campo sintético; consultar README.txt.
