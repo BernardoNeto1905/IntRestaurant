@@ -1,10 +1,12 @@
 import "./style.css";
 import { loadMenuDataset } from "./services/datasetService.js";
+import { showDish3D } from "./components/Dish3DViewer.js";
 
 let dishes = [];
 let selectedCategory = "Todos";
 let selectedDish = null;
 let closeDishViewer = null;
+let currentIngredients = [];
 
 const dishGrid = document.querySelector("#dish-grid");
 const categoryContainer = document.querySelector("#categories");
@@ -21,6 +23,11 @@ const modalDescription = document.querySelector("#modal-description");
 const modalPrice = document.querySelector("#modal-price");
 const view3DButton = document.querySelector("#view-3d-button");
 const arDeviceInfo = document.querySelector("#ar-device-info");
+const ingredientControls = document.querySelector("#ingredient-controls");
+const ingredientListElement = document.querySelector("#ingredient-list");
+const ingredientCount = document.querySelector("#ingredient-count");
+const explodeSlider = document.querySelector("#ingredient-explode");
+const resetIngredientsButton = document.querySelector("#ingredients-reset");
 
 const formatPrice = (price) =>
   new Intl.NumberFormat("pt-PT", {
@@ -184,6 +191,9 @@ function clearDishViewer() {
 
   viewer.replaceChildren();
   viewer.classList.add("hidden");
+  ingredientControls?.classList.add("hidden");
+  currentIngredients = [];
+  if (ingredientListElement) ingredientListElement.innerHTML = "";
 
   modalImage.classList.remove("hidden");
   modalImage.style.display = "block";
@@ -193,11 +203,94 @@ function clearDishViewer() {
   }
 }
 
+// Criar controlos para mostrar/ocultar cada objeto do GLB no computador.
+function renderIngredientControls() {
+  if (!ingredientListElement || !ingredientCount) return;
+
+  ingredientListElement.innerHTML = "";
+
+  ingredientCount.textContent =
+    `${currentIngredients.length} ingredientes`;
+
+  if (!currentIngredients.length) {
+    ingredientListElement.innerHTML =
+      "<p>Não foram encontrados ingredientes independentes.</p>";
+    return;
+  }
+
+  currentIngredients.forEach((ingredient) => {
+    const item = document.createElement("div");
+    item.className = "ingredient-item";
+
+    const name = document.createElement("span");
+    name.textContent = ingredient.name;
+
+    const count = document.createElement("small");
+    count.textContent = `${ingredient.meshes.length} objetos`;
+
+    item.append(name, count);
+    ingredientListElement.appendChild(item);
+  });
+}
+
+// Separar todos os ingredientes em simultâneo.
+explodeSlider?.addEventListener("input", () => {
+  const amount = Number(explodeSlider.value) / 100;
+
+  currentIngredients.forEach((ingredient) => {
+    ingredient.setExplode(amount);
+  });
+});
+
+// Repor a posição original.
+resetIngredientsButton?.addEventListener("click", () => {
+  if (explodeSlider) {
+    explodeSlider.value = 0;
+  }
+
+  currentIngredients.forEach((ingredient) => {
+    ingredient.setExplode(0);
+  });
+});
+
+document.querySelector("#ingredients-show-all")?.addEventListener("click", () => {
+  currentIngredients.forEach((ingredient) => ingredient.setVisible(true));
+  renderIngredientControls();
+});
+
+document.querySelector("#ingredients-hide-all")?.addEventListener("click", () => {
+  currentIngredients.forEach((ingredient) => ingredient.setVisible(false));
+  renderIngredientControls();
+});
+
 // Criar o visualizador model-viewer
 async function showDishModel(dish) {
-  await customElements.whenDefined("model-viewer");
-
   const modelPath = getDishModelPath(dish);
+
+  // No computador usamos Three.js para permitir testar a visibilidade
+  // de cada ingrediente do GLB. Em telemóveis mantemos o model-viewer/AR.
+  if (getDeviceType() === "desktop") {
+    if (arDeviceInfo) {
+      arDeviceInfo.textContent =
+        "Modo de visualização 3D: arrasta o controlo para separar os ingredientes.";
+    }
+
+    ingredientControls?.classList.remove("hidden");
+    if (ingredientListElement) {
+      ingredientListElement.innerHTML = "<p>A identificar objetos do modelo...</p>";
+    }
+
+    closeDishViewer = showDish3D(viewer, modelPath, (ingredients) => {
+      currentIngredients = ingredients;
+      renderIngredientControls();
+    });
+
+    viewer.classList.remove("hidden");
+    modalImage.classList.add("hidden");
+    return;
+  }
+
+  await customElements.whenDefined("model-viewer");
 
   console.log("Prato selecionado:", dish.id);
   console.log("Modelo 3D:", modelPath);

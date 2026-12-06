@@ -250,6 +250,36 @@
 
           <p id="ar-device-info" class="ar-device-info"></p>
 
+          
+        <section id="ingredient-controls" class="ingredient-controls hidden">
+          <div class="ingredient-controls-heading">
+            <h3>Separar ingredientes</h3>
+            <span id="ingredient-count">0 ingredientes</span>
+          </div>
+
+          <div class="explode-control">
+            <label for="ingredient-explode">
+              Nível de separação
+            </label>
+
+            <input type="range" id="ingredient-explode" min="0" max="100" value="0"/>
+
+            <div class="explode-labels">
+              <span>Original</span>
+              <span>Separados</span>
+            </div>
+          </div>
+
+          <button type="button" id="ingredients-reset">
+            Repor posição original
+          </button>
+
+          <div id="ingredient-list" class="ingredient-list">
+            <p>A carregar ingredientes...</p>
+          </div>
+        </section>
+
+
           <div class="modal-bottom">
             <strong id="modal-price"></strong>
 
