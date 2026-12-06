@@ -900,3 +900,152 @@ button {
   color: #999999;
   margin-top: 10px;
 }
+/* Controlos de ingredientes independentes no visualizador desktop */
+.ingredient-controls {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #20211d;
+}
+
+.ingredient-controls.hidden { display: none; }
+
+.ingredient-controls-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ingredient-controls-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.ingredient-controls-heading span {
+  color: #aaa;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ingredient-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ingredient-actions button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #292b26;
+  color: #f5f5f2;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ingredient-actions button:hover {
+  border-color: #00a676;
+  color: #00c58b;
+}
+
+.ingredient-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.ingredient-list > p {
+  grid-column: 1 / -1;
+  margin: 5px 0;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 7px;
+  background: #292b26;
+  color: #eee;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ingredient-item input {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #00a676;
+}
+
+.ingredient-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 750px) {
+  .ingredient-list { grid-template-columns: 1fr; }
+}
+
+
+.explode-control {
+  margin: 15px 0;
+}
+
+.explode-control label {
+  display: block;
+  color: #f5f5f2;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.explode-control input[type="range"] {
+  width: 100%;
+  accent-color: #00a676;
+  cursor: pointer;
+}
+
+.explode-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #aaa;
+  font-size: 11px;
+}
+
+#ingredients-reset {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #292b26;
+  color: #f5f5f2;
+  cursor: pointer;
+}
+
+#ingredients-reset:hover {
+  border-color: #00a676;
+  color: #00c58b;
+}
+
+.ingredient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ingredient-item small {
+  color: #aaa;
+  white-space: nowrap;
+}
