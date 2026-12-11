@@ -1,167 +1,176 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { createMarkerAR } from "./MarkerAR.js";
 
-/**
- * Visualizador Three.js usado no computador para testar os ingredientes
- * independentes de um GLB. Cada nó de primeiro nível com malhas é tratado
- * como um ingrediente; as suas malhas-filhas são ocultadas em conjunto.
- */
-export function showDish3D(container, modelPath, onIngredientsLoaded = () => {}) {
-  container.innerHTML = "";
+function partName(mesh) {
+  return (mesh.userData.name || mesh.name || "Ingrediente")
+    .replace(/^DISH\d+[_ ]/i, "").replace(/(?:[. _-]\d+)+$/, "").replaceAll("_", " ").trim();
+}
 
+function disposeModel(root) {
+  root.traverse(object => {
+    object.geometry?.dispose();
+    if (!object.material) return;
+    for (const material of [].concat(object.material)) {
+      for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+      material.dispose();
+    }
+  });
+}
+
+export function showDish3D(container, modelPath, onIngredientsLoaded, report) {
+  container.replaceChildren();
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#10110f");
-
-  const camera = new THREE.PerspectiveCamera(
-    45,
-    Math.max(container.clientWidth, 1) / Math.max(container.clientHeight, 1),
-    0.01,
-    1000
-  );
-  camera.position.set(3, 2.5, 3);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setSize(container.clientWidth || 1, container.clientHeight || 1);
+  const anchor = new THREE.Group();
+  const food = new THREE.Group();
+  anchor.add(food);
+  scene.add(anchor);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
-  container.appendChild(renderer.domElement);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
+  const canvas = renderer.domElement;
+  container.append(canvas);
+  const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.2;
-
   scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2));
   const light = new THREE.DirectionalLight(0xffffff, 3);
   light.position.set(5, 8, 5);
   scene.add(light);
 
-  const loader = new GLTFLoader();
-  let model = null;
-  let animationId;
+  let dimension = 1, halfHeight = 0, closed = false;
+  const hits = new Map();
+  const tracker = createMarkerAR(container, anchor, () => dimension, report);
+  const toolbar = document.createElement("div");
+  toolbar.className = "table-ar-tools";
+  const marker = document.createElement("a");
+  marker.href = "/marcador-mesa.svg";
+  marker.target = "_blank";
+  marker.rel = "noopener";
+  marker.textContent = "Abrir marcador";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.disabled = true;
+  button.textContent = "Explorar na mesa";
+  toolbar.append(marker, button);
+  container.append(toolbar);
 
-  loader.load(
-    modelPath,
-    (gltf) => {
-      model = gltf.scene;
-      scene.add(model);
-
-      const bounds = new THREE.Box3().setFromObject(model);
-      const center = bounds.getCenter(new THREE.Vector3());
-      const size = bounds.getSize(new THREE.Vector3());
-      model.position.sub(center);
-
-      const maxDimension = Math.max(size.x, size.y, size.z, 0.1);
-      camera.position.set(maxDimension * 2.2, maxDimension * 1.5, maxDimension * 2.2);
-      camera.lookAt(0, 0, 0);
-      controls.target.set(0, 0, 0);
-      controls.update();
-
-
-      // Agrupar objetos pelo nome do ingrediente.
-      // Tomate, Tomate.001 e Tomate.002 passam a pertencer ao mesmo grupo.
-
-      function normalizeIngredientName(name) {
-        return (name || "Ingrediente")
-          .trim()
-          .replace(/\.\d+$/, "")
-          .replace(/[_-]\d+$/, "")
-          .trim();
-      }
-
-      const ingredientGroups = new Map();
-
-      model.updateMatrixWorld(true);
-
-      model.traverse((object) => {
-        if (!object.isMesh) return;
-
-        const name = normalizeIngredientName(object.name);
-
-        if (!ingredientGroups.has(name)) {
-          ingredientGroups.set(name, []);
-        }
-
-        ingredientGroups.get(name).push(object);
-      });
-
-      // Criar uma camada independente para cada tipo de ingrediente.
-      const entries = Array.from(ingredientGroups.entries())
-        .sort(([nameA], [nameB]) => nameA.localeCompare(nameB, "pt"));
-
-      const layerGap = maxDimension * 0.12;
-
-      const ingredients = entries.map(([name, meshes], index) => {
-        const layer = new THREE.Group();
-        layer.name = name;
-
-        scene.add(layer);
-
-        // Preservar a posição original de cada malha ao movê-la
-        // para a respetiva camada.
-        meshes.forEach((mesh) => {
-          layer.attach(mesh);
-        });
-
-        const middle = (entries.length - 1) / 2;
-
-        return {
-          name,
-          meshes,
-          layer,
-
-          setExplode(amount) {
-            // amount varia entre 0 (posição original) e 1 (separação máxima).
-            layer.position.y =
-              (index - middle) * layerGap * amount;
-          }
-        };
-      });
-
-      onIngredientsLoaded(ingredients);
-
-    },
-    undefined,
-    (error) => {
-      console.error("Erro ao carregar modelo 3D:", error);
-      container.innerHTML = '<p class="viewer-error">Não foi possível carregar o modelo 3D.</p>';
+  button.onclick = async () => {
+    if (tracker.active) {
+      tracker.stop();
+      controls.enabled = true;
+      food.position.y = 0;
+      button.textContent = "Explorar na mesa";
+      report("Toca num ingrediente para o separar.");
+      return;
     }
-  );
+    button.disabled = true;
+    try {
+      await tracker.start();
+      if (closed) return;
+      controls.enabled = false;
+      food.position.y = halfHeight;
+      button.textContent = "Fechar câmara";
+    } catch (error) {
+      if (closed) return;
+      tracker.stop();
+      report(error.name === "NotAllowedError" ? "Autoriza a câmara nas definições do navegador e tenta novamente." :
+        (error.name === "Error" ? error.message : "Não foi possível abrir a câmara. Podes continuar a explorar em 3D."));
+    } finally { button.disabled = false; }
+  };
 
-  function animate() {
-    animationId = requestAnimationFrame(animate);
+  new GLTFLoader().load(modelPath, ({ scene: model }) => {
+    if (closed) { disposeModel(model); return; }
+    // As oito entradas foram exportadas em Z-up (entries_manifest.json).
+    if (/\/DISH00[1-8](?:_|\.)/i.test(modelPath)) model.rotateX(-Math.PI / 2);
+    food.add(model);
+    const bounds = new THREE.Box3().setFromObject(model);
+    const size = bounds.getSize(new THREE.Vector3());
+    dimension = Math.max(size.x, size.y, size.z, 0.01);
+    halfHeight = size.y / 2;
+    model.position.sub(bounds.getCenter(new THREE.Vector3()));
+    model.updateMatrixWorld(true);
+    camera.position.set(1, 0.95, 1).normalize().multiplyScalar(dimension * 2.2);
     controls.update();
-    renderer.render(scene, camera);
-  }
-  animate();
+    const groups = new Map();
+    model.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      const name = partName(mesh);
+      if (/prato|^ta[çc]a\b|^t[áa]bua\b|^recipiente\b|^base da cataplana$/i.test(name)) return;
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(mesh);
+    });
+    const ingredients = [...groups].map(([name, meshes], index) => {
+      const layer = new THREE.Group();
+      food.add(layer);
+      meshes.forEach(mesh => layer.attach(mesh));
+      const angle = 2 * Math.PI * index / groups.size;
+      const offset = new THREE.Vector3(Math.cos(angle) * 0.46, 0.24 + 0.08 * (index % 2), Math.sin(angle) * 0.46);
+      const ingredient = {
+        name, meshes, amount: 0,
+        setExplode(amount) {
+          this.amount = amount;
+          layer.position.copy(offset).multiplyScalar(amount * dimension);
+        },
+        toggle() {
+          this.setExplode(this.amount > 0 ? 0 : 1);
+          report(this.amount ? name + " separado." : name + " na posição original.");
+        }
+      };
+      meshes.forEach(mesh => hits.set(mesh, ingredient));
+      return ingredient;
+    });
+    button.disabled = false;
+    onIngredientsLoaded(ingredients);
+  }, undefined, () => {
+    if (!closed) report("Não foi possível carregar o modelo 3D deste prato.");
+  });
+
+  const ray = new THREE.Raycaster();
+  let touch = null;
+  canvas.addEventListener("pointerdown", e => {
+    touch = e.isPrimary ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+  });
+  canvas.addEventListener("pointercancel", () => { touch = null; });
+  canvas.addEventListener("pointermove", e => {
+    if (touch && Math.hypot(e.clientX - touch.x, e.clientY - touch.y) > 8) touch = null;
+  });
+  canvas.addEventListener("pointerup", e => {
+    if (!touch || touch.id !== e.pointerId || !anchor.visible) return;
+    touch = null;
+    const rect = canvas.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(2 * (e.clientX - rect.left) / rect.width - 1,
+      1 - 2 * (e.clientY - rect.top) / rect.height), tracker.active ? tracker.camera : camera);
+    const hit = ray.intersectObject(food, true)[0];
+    hits.get(hit?.object)?.toggle();
+  });
 
   const resize = () => {
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-    if (!width || !height) return;
-    camera.aspect = width / height;
+    const w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
+    renderer.setSize(w, h, false);
   };
+  resize();
   const observer = new ResizeObserver(resize);
   observer.observe(container);
-
+  renderer.setAnimationLoop(now => {
+    if (tracker.active) tracker.update(now);
+    else controls.update();
+    renderer.render(scene, tracker.active ? tracker.camera : camera);
+  });
   return () => {
-    cancelAnimationFrame(animationId);
+    closed = true;
+    renderer.setAnimationLoop(null);
+    tracker.dispose();
     observer.disconnect();
     controls.dispose();
-    scene.traverse((object) => {
-      object.geometry?.dispose();
-      if (object.material) {
-        const materials = Array.isArray(object.material) ? object.material : [object.material];
-        materials.forEach((material) => material.dispose());
-      }
-    });
+    disposeModel(food);
     renderer.dispose();
-    renderer.domElement.remove();
-    onIngredientsLoaded([]);
+    canvas.remove();
+    toolbar.remove();
   };
 }

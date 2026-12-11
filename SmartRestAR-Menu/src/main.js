@@ -2,6 +2,14 @@ import "./style.css";
 import { loadMenuDataset } from "./services/datasetService.js";
 import { showDish3D } from "./components/Dish3DViewer.js";
 
+// Consola no ecrã para depurar no telemóvel: abre o site com ?debug=true
+if (new URLSearchParams(window.location.search).get("debug") === "true") {
+  const eruda = document.createElement("script");
+  eruda.src = "https://cdn.jsdelivr.net/npm/eruda@3.4.1/eruda.min.js";
+  eruda.onload = () => window.eruda.init();
+  document.head.appendChild(eruda);
+}
+
 let dishes = [];
 let selectedCategory = "Todos";
 let selectedDish = null;
@@ -13,7 +21,9 @@ const categoryContainer = document.querySelector("#categories");
 const searchInput = document.querySelector("#search-input");
 const dishCount = document.querySelector("#dish-count");
 const emptyState = document.querySelector("#empty-state");
+const params = new URLSearchParams(window.location.search);
 
+const forceARViewer = params.get("ar") === "true";
 const modal = document.querySelector("#dish-modal");
 const modalImage = document.querySelector("#modal-image");
 const viewer = document.querySelector("#modal-viewer");
@@ -36,7 +46,15 @@ const formatPrice = (price) =>
   }).format(Number(price) || 0);
 
 // Obter o caminho do modelo 3D associado ao prato
+const entryModels = {
+  DISH001: "DISH001_bruschetta_de_tomate_e_manjericao",
+  DISH003: "DISH003_camarao_ao_alho",
+  DISH007: "DISH007_pimentos_padron",
+  DISH008: "DISH008_tabua_de_queijos",
+};
+
 function getDishModelPath(dish) {
+  if (entryModels[dish.id]) return `/models/dishes/${entryModels[dish.id]}.glb`;
   const datasetPath =
     dish.model_3d_path ||
     dish.model3d ||
@@ -219,16 +237,11 @@ function renderIngredientControls() {
   }
 
   currentIngredients.forEach((ingredient) => {
-    const item = document.createElement("div");
+    const item = document.createElement("button");
+    item.type = "button";
     item.className = "ingredient-item";
-
-    const name = document.createElement("span");
-    name.textContent = ingredient.name;
-
-    const count = document.createElement("small");
-    count.textContent = `${ingredient.meshes.length} objetos`;
-
-    item.append(name, count);
+    item.textContent = ingredient.name;
+    item.addEventListener("click", () => ingredient.toggle());
     ingredientListElement.appendChild(item);
   });
 }
@@ -263,123 +276,258 @@ document.querySelector("#ingredients-hide-all")?.addEventListener("click", () =>
   renderIngredientControls();
 });
 
-// Criar o visualizador model-viewer
 async function showDishModel(dish) {
   const modelPath = getDishModelPath(dish);
-
-  // No computador usamos Three.js para permitir testar a visibilidade
-  // de cada ingrediente do GLB. Em telemóveis mantemos o model-viewer/AR.
-  if (getDeviceType() === "desktop") {
-    if (arDeviceInfo) {
-      arDeviceInfo.textContent =
-        "Modo de visualização 3D: arrasta o controlo para separar os ingredientes.";
-    }
-
+  if (!forceARViewer) {
+    const report = message => { arDeviceInfo.textContent = message; };
+    report("Para explorar em AR, imprime o marcador, coloca-o na mesa e toca em «Explorar na mesa».");
     ingredientControls?.classList.remove("hidden");
-    if (ingredientListElement) {
-      ingredientListElement.innerHTML = "<p>A identificar objetos do modelo...</p>";
-    }
-
-    closeDishViewer = showDish3D(viewer, modelPath, (ingredients) => {
+    explodeSlider.value = 0;
+    ingredientListElement.textContent = "A identificar ingredientes…";
+    closeDishViewer = showDish3D(viewer, modelPath, ingredients => {
       currentIngredients = ingredients;
       renderIngredientControls();
-    });
-
-    viewer.classList.remove("hidden");
-    modalImage.classList.add("hidden");
+    }, report);
     return;
   }
 
+  // Esperar que o componente model-viewer esteja disponível.
   await customElements.whenDefined("model-viewer");
 
   console.log("Prato selecionado:", dish.id);
   console.log("Modelo 3D:", modelPath);
+  console.log("Contexto seguro:", window.isSecureContext);
+  console.log("WebXR disponível:", Boolean(navigator.xr));
+
+  const device = getDeviceType();
+  const isApple = device === "apple";
 
   const modelViewer = document.createElement("model-viewer");
 
-  modelViewer.setAttribute("src", modelPath);
   modelViewer.setAttribute("alt", `Modelo 3D de ${dish.name}`);
-
   modelViewer.setAttribute("camera-controls", "");
   modelViewer.setAttribute("auto-rotate", "");
   modelViewer.setAttribute("shadow-intensity", "1");
   modelViewer.setAttribute("exposure", "1");
 
+  // iPhone/iPad: o Safari NÃO suporta WebXR, por isso usa-se o AR Quick Look
+  // (o model-viewer converte o GLB para USDZ automaticamente).
+  // Android: Scene Viewer ou WebXR. Outros: WebXR.
   modelViewer.setAttribute("ar", "");
   modelViewer.setAttribute(
     "ar-modes",
-    "scene-viewer webxr quick-look"
+    isApple ? "quick-look" : device === "android" ? "scene-viewer webxr" : "webxr"
   );
-
   modelViewer.setAttribute("ar-placement", "table");
   modelViewer.setAttribute("ar-scale", "fixed");
 
   modelViewer.setAttribute("loading", "eager");
   modelViewer.setAttribute("reveal", "auto");
 
-  // Botão que inicia a experiência de realidade aumentada
+  // Botão independente do botão interno do model-viewer.
   const arButton = document.createElement("button");
 
-  arButton.setAttribute("slot", "ar-button");
-  arButton.setAttribute("type", "button");
+  arButton.type = "button";
   arButton.className = "ar-button";
   arButton.textContent = "✧ Ver em realidade aumentada";
+  arButton.disabled = true;
 
-  modelViewer.appendChild(arButton);
+  let modelLoaded = false;
+  let xrSupported = false;
+  let xrCheckFinished = false;
 
-  // Informação sobre o dispositivo
-  const device = getDeviceType();
+  // Quando o modelo terminar de carregar.
+  modelViewer.addEventListener("load", async () => {
+    modelLoaded = true;
+    arButton.disabled = false;
 
-  if (arDeviceInfo) {
-    if (device === "apple") {
-      arDeviceInfo.textContent =
-        "No iPhone ou iPad, a experiência utiliza o AR Quick Look.";
-    } else if (device === "android") {
-      arDeviceInfo.textContent =
-        "No Android, a experiência utiliza o Scene Viewer ou WebXR, conforme a compatibilidade.";
-    } else {
-      arDeviceInfo.textContent =
-        "Podes explorar o modelo em 3D. A realidade aumentada requer um dispositivo compatível.";
+    console.log("Modelo 3D carregado.");
+    console.log("Dispositivo:", device, "| UA:", navigator.userAgent);
+    console.log("HTTPS/seguro:", window.isSecureContext, "| protocolo:", location.protocol);
+    console.log("canActivateAR:", modelViewer.canActivateAR);
+    console.log("ar-modes:", modelViewer.getAttribute("ar-modes"));
+
+    if (isApple) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "Toca em \"Ver em realidade aumentada\" para abrir o AR Quick Look (usa o Safari).";
+      }
+      return;
     }
-  }
 
-  // Apresentar erros de carregamento
-  modelViewer.addEventListener("error", () => {
-    console.error("Não foi possível carregar o modelo:", modelPath);
+    if (!window.isSecureContext) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "WebXR necessita de uma ligação HTTPS.";
+      }
+      return;
+    }
 
-    if (arDeviceInfo) {
-      arDeviceInfo.textContent =
-        "Não foi possível carregar o modelo 3D. Verifica se o ficheiro GLB existe.";
+    if (!navigator.xr) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "O XR Browser não disponibilizou a API WebXR nesta página.";
+      }
+      return;
+    }
+
+    try {
+      xrSupported =
+        await navigator.xr.isSessionSupported("immersive-ar");
+
+      xrCheckFinished = true;
+
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent = xrSupported
+          ? "WebXR disponível. Podes iniciar a realidade aumentada."
+          : "Este navegador não disponibiliza sessões WebXR de realidade aumentada.";
+      }
+
+      console.log("Suporte immersive-ar:", xrSupported);
+
+    } catch (error) {
+      xrCheckFinished = true;
+
+      console.error("Erro ao verificar WebXR:", error);
+
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "Não foi possível verificar a compatibilidade WebXR.";
+      }
     }
   });
 
-  // Estado da experiência AR
+  // Erros ao carregar o GLB.
+  modelViewer.addEventListener("error", (event) => {
+    console.error("Erro ao carregar o modelo:", event);
+    console.error("Caminho do modelo:", modelPath);
+
+    if (arDeviceInfo) {
+      arDeviceInfo.textContent =
+        "Não foi possível carregar o modelo 3D. Verifica o caminho do ficheiro GLB.";
+    }
+  });
+
+  // Acompanhar o estado da experiência AR.
   modelViewer.addEventListener("ar-status", (event) => {
+    console.log("Estado AR:", event.detail.status);
+
     if (!arDeviceInfo) return;
 
     if (event.detail.status === "session-started") {
-      arDeviceInfo.textContent = "Experiência de realidade aumentada iniciada.";
+      arDeviceInfo.textContent =
+        "Experiência de realidade aumentada iniciada.";
+    }
+
+    if (event.detail.status === "object-placed") {
+      arDeviceInfo.textContent =
+        "Prato colocado no espaço.";
     }
 
     if (event.detail.status === "not-presenting") {
-      arDeviceInfo.textContent = "Experiência de realidade aumentada terminada.";
+      arDeviceInfo.textContent =
+        "Experiência de realidade aumentada terminada.";
     }
 
     if (event.detail.status === "failed") {
       arDeviceInfo.textContent =
-        "Não foi possível iniciar a realidade aumentada neste dispositivo.";
+        "Não foi possível iniciar a experiência WebXR.";
     }
   });
 
-  viewer.replaceChildren(modelViewer);
+  // Iniciar AR diretamente através do clique do utilizador.
+  arButton.addEventListener("click", async () => {
+    console.log("Botão AR clicado. modelLoaded:", modelLoaded);
 
-  // Esperar que o modelo seja carregado
+    if (!modelLoaded) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "Aguarda que o modelo termine de carregar.";
+      }
+      return;
+    }
+
+    if (isApple) {
+      console.log("Clique AR (Apple). canActivateAR:", modelViewer.canActivateAR);
+
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent = "A preparar o AR Quick Look... (pode demorar uns segundos)";
+      }
+
+      try {
+        await modelViewer.activateAR();
+        console.log("activateAR() terminou sem erro.");
+      } catch (error) {
+        console.error("Erro ao abrir o Quick Look:", error);
+        if (arDeviceInfo) {
+          arDeviceInfo.textContent =
+            "Erro Quick Look: " + (error?.message || error);
+        }
+      }
+      return;
+    }
+
+    if (!window.isSecureContext) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "É necessária uma ligação HTTPS para utilizar WebXR.";
+      }
+      return;
+    }
+
+    if (!navigator.xr) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "A API WebXR não está disponível. Confirma que estás a utilizar o XR Browser.";
+      }
+      return;
+    }
+
+    if (xrCheckFinished && !xrSupported) {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "O XR Browser não confirmou suporte para immersive-ar.";
+      }
+      return;
+    }
+
+    try {
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "A iniciar a experiência de realidade aumentada...";
+      }
+
+      // Tem de ser chamado diretamente no evento de clique.
+      await modelViewer.activateAR();
+
+    } catch (error) {
+      console.error("Erro ao iniciar WebXR:", error);
+
+      if (arDeviceInfo) {
+        arDeviceInfo.textContent =
+          "Erro ao iniciar WebXR. Consulta a consola para mais informações.";
+      }
+    }
+  });
+
+  // Colocar o visualizador e o botão lado a lado no contentor.
+  viewer.replaceChildren(modelViewer, arButton);
+
   viewer.classList.remove("hidden");
   modalImage.classList.add("hidden");
+
+  if (arDeviceInfo) {
+    arDeviceInfo.textContent =
+      "A carregar o modelo 3D para a experiência WebXR...";
+  }
+
+  // Carregar o GLB depois de configurar os eventos.
+  modelViewer.setAttribute("src", modelPath);
 
   closeDishViewer = () => {
     modelViewer.removeAttribute("src");
     modelViewer.remove();
+    arButton.remove();
   };
 }
 
