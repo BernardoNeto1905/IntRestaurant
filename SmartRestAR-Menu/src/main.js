@@ -287,7 +287,7 @@ async function showDishModel(dish) {
     closeDishViewer = showDish3D(viewer, modelPath, ingredients => {
       currentIngredients = ingredients;
       renderIngredientControls();
-    }, report);
+    }, report, enterTableView);
     return;
   }
 
@@ -618,8 +618,37 @@ view3DButton.addEventListener("click", async () => {
   }
 });
 
-// Fechar modal
+const closeButton = document.querySelector("#modal-close");
+const ingredientsButton = document.querySelector("#ar-ingredients");
+
+ingredientsButton.addEventListener("click", () => {
+  const expanded = ingredientsButton.getAttribute("aria-expanded") !== "true";
+  ingredientsButton.setAttribute("aria-expanded", String(expanded));
+  ingredientsButton.textContent = expanded ? "Ocultar ingredientes" : "Ingredientes";
+});
+
+function enterTableView() {
+  modal.classList.add("table-view");
+  modal.querySelector(".modal-content").scrollTop = 0;
+  closeButton.textContent = "← Voltar ao menu";
+  closeButton.setAttribute("aria-label", "Voltar ao menu");
+  closeButton.focus({ preventScroll: true });
+  history.pushState({ tableView: true }, "");
+}
+
+window.addEventListener("popstate", () => {
+  if (modal.classList.contains("table-view")) closeModal();
+});
+
 function closeModal() {
+  if (modal.classList.contains("table-view")) {
+    modal.classList.remove("table-view");
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", "Fechar");
+    ingredientsButton.setAttribute("aria-expanded", "false");
+    ingredientsButton.textContent = "Ingredientes";
+    if (history.state?.tableView) history.back();
+  }
   modal.classList.add("hidden");
   document.body.classList.remove("modal-open");
 

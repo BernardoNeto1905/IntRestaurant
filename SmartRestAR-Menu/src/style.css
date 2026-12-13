@@ -1096,3 +1096,83 @@ button.ingredient-item { color: inherit; font: inherit; cursor: pointer; min-hei
   .modal { grid-template-columns: minmax(0, 1fr); }
   .modal-content, .modal-visual, .modal-info { min-width: 0; }
 }
+
+/* A câmara ocupa a área visível também nos navegadores sem Fullscreen API. */
+#ar-ingredients { display: none; }
+.modal.table-view {
+  display: block;
+  padding: 0;
+  height: 100dvh;
+  overscroll-behavior: none;
+}
+.table-view .modal-content,
+.table-view .modal-visual,
+.table-view .modal-viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+.table-view .table-ar-tools,
+.table-view .modal-info > :is(.eyebrow, h2, #modal-description, .modal-bottom),
+.table-view #ar-ingredients[aria-expanded="false"] + .ingredient-controls {
+  display: none;
+}
+.table-view .modal-close,
+.table-view #ar-ingredients {
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  border: 1px solid #ffffff38;
+  background: #101510e8;
+  color: white;
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 15px;
+}
+.table-view .modal-close {
+  top: calc(12px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  right: auto;
+}
+.table-view .modal-info {
+  position: absolute;
+  inset: auto env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  align-items: center;
+  padding: 12px;
+  gap: 8px;
+  pointer-events: none;
+}
+.table-view #ar-device-info {
+  margin: 0;
+  max-width: 420px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  text-align: center;
+  color: white;
+  background: #101510cc;
+}
+.table-view #ar-ingredients,
+.table-view .ingredient-controls { pointer-events: auto; }
+.table-view .ingredient-controls {
+  width: min(100%, 480px);
+  margin: 0;
+  max-height: 42vh;
+  max-height: min(42dvh, calc(100dvh - 210px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #191a17f5;
+}
+@media (max-height: 480px) {
+  .table-view .modal-info { align-items: flex-end; }
+  .table-view #ar-device-info { display: none; }
+  .table-view .ingredient-controls { max-height: 55dvh; }
+}

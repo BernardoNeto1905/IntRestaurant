@@ -19,7 +19,7 @@ function disposeModel(root) {
   });
 }
 
-export function showDish3D(container, modelPath, onIngredientsLoaded, report) {
+export function showDish3D(container, modelPath, onIngredientsLoaded, report, onCameraReady) {
   container.replaceChildren();
   const scene = new THREE.Scene();
   const anchor = new THREE.Group();
@@ -58,21 +58,13 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report) {
   container.append(toolbar);
 
   button.onclick = async () => {
-    if (tracker.active) {
-      tracker.stop();
-      controls.enabled = true;
-      food.position.y = 0;
-      button.textContent = "Explorar na mesa";
-      report("Toca num ingrediente para o separar.");
-      return;
-    }
     button.disabled = true;
     try {
       await tracker.start();
       if (closed) return;
       controls.enabled = false;
       food.position.y = halfHeight;
-      button.textContent = "Fechar câmara";
+      onCameraReady();
     } catch (error) {
       if (closed) return;
       tracker.stop();
