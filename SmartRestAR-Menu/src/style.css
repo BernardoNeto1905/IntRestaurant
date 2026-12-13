@@ -1176,3 +1176,88 @@ button.ingredient-item { color: inherit; font: inherit; cursor: pointer; min-hei
   .table-view #ar-device-info { display: none; }
   .table-view .ingredient-controls { max-height: 55dvh; }
 }
+
+#swap-panel {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+#swap-panel h3 { font-size: 16px; }
+#swap-panel label { display: block; margin-top: 8px; color: #ddd; font-size: 13px; }
+#swap-panel select, #swap-panel button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 10px;
+  margin-top: 5px;
+  color: white;
+  background: #30322c;
+  border: 1px solid #ffffff36;
+}
+#swap-panel #swap-apply {
+  background: var(--accent);
+  color: #171913;
+  font-weight: 600;
+  margin-top: 12px;
+}
+#swap-panel button:disabled { opacity: .6; }
+#swap-summary:not(:empty) { font-size: 13px; margin: 10px 0; white-space: pre-line; }
+
+.ingredient-hint { color: #cecec7; font-size: 14px; margin-bottom: 12px; }
+.food-bubble, .food-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.food-pointer {
+  height: 2px;
+  transform-origin: left center;
+  background: white;
+  box-shadow: 0 1px 3px #0009;
+}
+.food-pointer::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 2px #15181188;
+}
+.food-bubble {
+  --level: #ccc;
+  width: min(226px, calc(100% - 16px));
+  padding: 10px 12px;
+  border-radius: 15px;
+  border-left: 4px solid var(--level);
+  background: #101511f5;
+  color: #fff;
+  box-shadow: 0 3px 14px #0005;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.food-bubble[data-level="green"] { --level: #84ec98; }
+.food-bubble[data-level="yellow"] { --level: #ffda57; }
+.food-bubble[data-level="red"] { --level: #ff8e86; }
+.food-bubble > :not(button) { display: block; }
+.food-bubble strong { font-size: 15px; padding-right: 26px; }
+.food-bubble b { color: var(--level); margin: 3px 0; }
+.food-bubble small { font-size: 12px; color: #d3dad4; }
+.food-bubble span { margin-top: 5px; font-weight: 600; }
+.food-bubble button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  color: white;
+  background: transparent;
+  font-size: 23px;
+  pointer-events: auto;
+}

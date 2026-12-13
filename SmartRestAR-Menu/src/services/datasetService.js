@@ -31,11 +31,15 @@ export async function loadMenuDataset() {
       ingredients,
       dishIngredients,
       assets,
+      inventory,
+      nutrition,
     ] = await Promise.all([
       readCSV("dishes.csv"),
       readCSV("ingredients.csv"),
       readCSV("dish_ingredients.csv"),
       readCSV("dish_assets.csv"),
+      readCSV("inventory.csv").catch(() => []),
+      readCSV("nutrition_usda.csv").catch(() => []),
     ]);
 
     // Criar um mapa de ingredientes para os encontrar pelo ID
@@ -101,7 +105,13 @@ export async function loadMenuDataset() {
       };
     });
 
-    return menu;
+    const stock = new Map(inventory.map(row => [row.ingredient_id, row]));
+    const nutrients = new Map(nutrition.map(row => [row.ingredient_id, row]));
+    const catalog = new Map(ingredients.map(row => [row.ingredient_name, {
+      stock: stock.get(row.ingredient_id),
+      nutrition: nutrients.get(row.ingredient_id)
+    }]));
+    return { menu, catalog };
 
   } catch (error) {
     console.error(

@@ -1,25 +1,12 @@
+import { createBubble } from "./IngredientBubble.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { createMarkerAR } from "./MarkerAR.js";
 
-function partName(mesh) {
-  return (mesh.userData.name || mesh.name || "Ingrediente")
-    .replace(/^DISH\d+[_ ]/i, "").replace(/(?:[. _-]\d+)+$/, "").replaceAll("_", " ").trim();
-}
+import { setupSwaps, partName, disposeModel } from "./IngredientSwaps.js";
 
-function disposeModel(root) {
-  root.traverse(object => {
-    object.geometry?.dispose();
-    if (!object.material) return;
-    for (const material of [].concat(object.material)) {
-      for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
-      material.dispose();
-    }
-  });
-}
-
-export function showDish3D(container, modelPath, onIngredientsLoaded, report, onCameraReady) {
+export function showDish3D(container, modelPath, onIngredientsLoaded, report, onCameraReady, context) {
   container.replaceChildren();
   const scene = new THREE.Scene();
   const anchor = new THREE.Group();
@@ -41,6 +28,7 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
   scene.add(light);
 
   let dimension = 1, halfHeight = 0, closed = false;
+  let disposeSwaps;
   const hits = new Map();
   const tracker = createMarkerAR(container, anchor, () => dimension, report);
   const toolbar = document.createElement("div");
@@ -56,6 +44,7 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
   button.textContent = "Explorar na mesa";
   toolbar.append(marker, button);
   container.append(toolbar);
+  const bubble = createBubble(container, context);
 
   button.onclick = async () => {
     button.disabled = true;
@@ -87,10 +76,15 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
     camera.position.set(1, 0.95, 1).normalize().multiplyScalar(dimension * 2.2);
     controls.update();
     const groups = new Map();
+    const dishId = modelPath.match(/DISH\d+/)?.[0];
+    const grilledPart = {
+      DISH025: "Bife da vazia", DISH036: "Dourada assada", DISH038: "Lombo de atum"
+    }[dishId];
     model.traverse(mesh => {
       if (!mesh.isMesh) return;
-      const name = partName(mesh);
-      if (/prato|^ta[çc]a\b|^t[áa]bua\b|^recipiente\b|^base da cataplana$/i.test(name)) return;
+      const part = partName(mesh);
+      const name = part === "Marca de grelha" && grilledPart ? grilledPart : part;
+      if (/prato|rebordo|marca de grelha|^ta[çc]a\b|^t[áa]bua\b|^recipiente\b|^base da cataplana$/i.test(name)) return;
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push(mesh);
     });
@@ -101,7 +95,8 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
       const angle = 2 * Math.PI * index / groups.size;
       const offset = new THREE.Vector3(Math.cos(angle) * 0.46, 0.24 + 0.08 * (index % 2), Math.sin(angle) * 0.46);
       const ingredient = {
-        name, meshes, amount: 0,
+        name, meshes, layer, offset, amount: 0,
+        bounds: new THREE.Box3().setFromObject(layer),
         setExplode(amount) {
           this.amount = amount;
           layer.position.copy(offset).multiplyScalar(amount * dimension);
@@ -115,7 +110,15 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
       return ingredient;
     });
     button.disabled = false;
-    onIngredientsLoaded(ingredients);
+    disposeSwaps = setupSwaps({
+      originals: ingredients, dishId,
+      dimension, food, hits, report,
+      refresh(active) {
+        bubble.close();
+        for (const item of active) item.inspect = () => bubble.inspect(item);
+        onIngredientsLoaded(active);
+      }
+    });
   }, undefined, () => {
     if (!closed) report("Não foi possível carregar o modelo 3D deste prato.");
   });
@@ -135,8 +138,8 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
     const rect = canvas.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(2 * (e.clientX - rect.left) / rect.width - 1,
       1 - 2 * (e.clientY - rect.top) / rect.height), tracker.active ? tracker.camera : camera);
-    const hit = ray.intersectObject(food, true)[0];
-    hits.get(hit?.object)?.toggle();
+    const hit = ray.intersectObject(food, true).find(({ object }) => hits.get(object)?.layer.visible !== false);
+    bubble.inspect(hits.get(hit?.object), hit);
   });
 
   const resize = () => {
@@ -152,11 +155,14 @@ export function showDish3D(container, modelPath, onIngredientsLoaded, report, on
   renderer.setAnimationLoop(now => {
     if (tracker.active) tracker.update(now);
     else controls.update();
-    renderer.render(scene, tracker.active ? tracker.camera : camera);
+    const view = tracker.active ? tracker.camera : camera;
+    renderer.render(scene, view);
+    bubble.update(view, anchor.visible, tracker.active);
   });
   return () => {
     closed = true;
     renderer.setAnimationLoop(null);
+    disposeSwaps?.();
     tracker.dispose();
     observer.disconnect();
     controls.dispose();

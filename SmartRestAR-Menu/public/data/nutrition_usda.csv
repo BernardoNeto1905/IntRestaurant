@@ -1,0 +1,108 @@
+ingredient_id,fdc_id,reference_food,kcal_100g,protein_100g,carbs_100g,fat_100g
+ING001,171705,"Avocados, raw, all commercial varieties",160,2,8.53,14.66
+ING002,173473,"Rosemary, fresh",131,3.31,20.7,5.86
+ING003,169249,"Lettuce, green leaf, raw",15,1.36,2.87,0.15
+ING004,169230,"Garlic, raw",149,6.36,33.06,0.5
+ING005,174214,"Mollusks, clam, mixed species, raw",86,14.67,3.57,0.96
+ING006,168935,"Rice, white, long-grain, regular, cooked, unenriched, with salt",130,2.69,28.17,0.28
+ING007,168932,"Rice, white, short-grain, cooked, unenriched",130,2.36,28.73,0.19
+ING008,173706,"Fish, tuna, fresh, bluefin, raw",144,23.33,0,4.9
+ING009,171413,"Oil, olive, salad or cooking",884,0,0,100
+ING010,169094,"Olives, ripe, canned (small-extra large)",116,0.84,6.04,10.9
+ING011,169655,"Sugars, granulated",387,0,99.98,0
+ING012,171955,"Fish, cod, Atlantic, raw",82,17.81,0,0.67
+ING013,168322,"Pork, cured, bacon, pre-sliced, cooked, pan-fried",468,33.92,1.7,35.09
+ING014,173944,"Bananas, raw",89,1.09,22.84,0.33
+ING015,170026,"Potatoes, flesh and skin, raw",77,2.05,17.49,0.09
+ING016,168854,"Snacks, potato sticks",522,6.7,53.3,34.4
+ING017,168482,"Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",86,1.57,20.12,0.05
+ING018,173471,Vanilla extract,288,0.06,12.65,0.06
+ING019,169228,"Eggplant, raw",25,0.98,5.88,0.18
+ING020,172170,"Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8"" fat, all grades, cooked, grilled",181,28.26,0.73,7.23
+ING021,172819,"Cookies, butter, commercially prepared, unenriched",467,6.1,68.9,18.8
+ING022,172489,"Lamb, loin, separable lean and fat, trimmed to 1/4"" fat, choice, cooked, broiled",316,25.17,0,23.08
+ING023,170379,"Broccoli, raw",34,2.82,6.64,0.37
+ING024,170287,"Bulgur, cooked",83,3.08,18.58,0.24
+ING025,171890,"Beverages, coffee, brewed, prepared with tap water",1,0.12,0,0.02
+ING026,171583,"Soup, vegetable broth, ready to serve",5,0.24,0.93,0.07
+ING027,171971,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",119,22.78,1.52,1.7
+ING028,171320,"Spices, cinnamon, ground",247,3.99,80.59,1.24
+ING029,170924,"Spices, curry powder",325,14.29,55.83,14.01
+ING030,174033,"Beef, ground, 85% lean meat / 15% fat, patty, cooked, pan-broiled",232,24.62,0,14.02
+ING031,170000,"Onions, raw",40,1.1,9.34,0.1
+ING032,170393,"Carrots, raw",41,0.93,9.58,0.24
+ING033,170273,"Chocolate, dark, 70-85% cacao solids",598,7.79,45.9,42.63
+ING034,173227,"Beverages, tea, black, brewed, prepared with tap water",1,0,0.3,0
+ING035,169251,"Mushrooms, white, raw",22,3.09,3.26,0.34
+ING036,169641,Jams and preserves,278,0.37,68.86,0.07
+ING037,169291,"Squash, summer, zucchini, includes skin, raw",17,1.21,3.11,0.32
+ING038,169700,"Couscous, cooked",112,3.79,23.22,0.16
+ING039,172751,"Croutons, plain",407,11.9,73.5,6.6
+ING041,170419,"Peas, green, raw",81,5.42,14.45,0.4
+ING042,168462,"Spinach, raw",23,2.86,3.63,0.39
+ING043,168894,"Wheat flour, white, all-purpose, enriched, bleached",364,10.33,76.31,0.98
+ING044,173735,"Beans, black, mature seeds, cooked, boiled, without salt",132,8.86,23.71,0.54
+ING045,169961,"Beans, snap, green, raw",31,1.83,6.97,0.22
+ING046,173864,"Ham, sliced, regular (approximately 11% fat)",164,16.6,3.63,8.8
+ING047,171477,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",165,31.02,0,3.57
+ING048,167762,"Strawberries, raw",32,0.67,7.68,0.3
+ING049,169599,"Gelatins, dry powder, unsweetened",335,85.6,0,0.1
+ING050,172175,"Cheese, blue",353,21.4,2.34,28.74
+ING051,173757,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",164,8.86,27.42,2.59
+ING052,173475,"Spearmint, fresh",44,3.29,8.41,0.73
+ING053,171284,"Yogurt, plain, whole milk",61,3.47,4.66,3.25
+ING054,169097,"Oranges, raw, all commercial varieties",47,0.94,11.75,0.12
+ING055,171265,"Milk, whole, 3.25% milkfat, with added vitamin D",61,3.15,4.8,3.25
+ING056,170172,"Nuts, coconut milk, raw (liquid expressed from grated meat and water)",230,2.29,5.54,23.84
+ING057,167746,"Lemons, raw, without peel",29,1.1,9.32,0.3
+ING058,167905,"Pork, fresh, loin, tenderloin, separable lean and fat, cooked, roasted",147,26.04,0,3.96
+ING059,171009,"Salad dressing, mayonnaise, regular",680,0.96,0.57,74.85
+ING060,170106,"Peppers, hot chili, red, raw",40,1.87,8.81,0.44
+ING061,169910,"Mangos, raw",60,0.82,14.98,0.38
+ING062,172232,"Basil, fresh",23,3.15,2.65,0.64
+ING063,173410,"Butter, salted",717,0.85,0.06,81.11
+ING065,168928,"Pasta, cooked, unenriched, without added salt",158,5.8,30.86,0.93
+ING067,168927,"Pasta, dry, unenriched",371,13.04,74.67,1.51
+ING068,172814,"Pie crust, standard-type, prepared from recipe, unbaked",469,5.7,42.3,30.8
+ING069,171688,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",52,0.26,13.81,0.17
+ING070,169640,Honey,304,0.3,82.4,0
+ING071,169998,"Corn, sweet, yellow, raw",86,3.27,18.7,1.35
+ING072,169055,"Salad dressing, caesar dressing, regular",542,2.17,3.3,57.85
+ING073,171827,"Sauce, barbecue, SWEET BABY RAY'S, original",192,0.95,46.08,0.43
+ING074,172473,"Soy sauce made from soy and wheat (shoyu), low sodium",57,9.05,5.59,0.3
+ING075,172234,"Mustard, prepared, yellow",60,3.74,5.83,3.34
+ING076,170845,"Cheese, mozzarella, whole milk",299,22.17,2.4,22.14
+ING077,170859,"Cream, fluid, heavy whipping",340,2.84,2.84,36.08
+ING078,170187,"Nuts, walnuts, english",654,15.23,13.71,65.21
+ING079,171287,"Egg, whole, raw, fresh",143,12.56,0.72,9.51
+ING080,172821,"Cookies, ladyfingers, without lemon juice and rind",363,10.6,59.7,9.1
+ING081,170848,"Cheese, parmesan, hard",392,35.75,3.22,25
+ING082,171510,"Duck, young duckling, domesticated, White Pekin, breast, meat and skin, boneless, cooked, roasted",202,24.5,0,10.85
+ING084,168409,"Cucumber, with peel, raw",15,0.65,3.63,0.11
+ING085,174575,"Pepperoni, beef and pork, sliced",504,19.25,1.18,46.28
+ING086,167776,"Pears, raw, bartlett (Includes foods for USDA's Food Distribution Program)",63,0.39,15.01,0.16
+ING088,170108,"Peppers, sweet, red, raw",26,0.99,6.03,0.3
+ING089,170591,"Nuts, pine nuts, dried",673,13.69,13.08,68.37
+ING090,174218,"Mollusks, octopus, common, raw",82,14.91,2.2,1.04
+ING092,174924,"Bread, white, commercially prepared (includes soft bread crumbs)",266,8.85,49.42,3.33
+ING093,172796,"Rolls, hamburger or hotdog, plain",279,9.77,50.12,3.91
+ING094,174928,"Bread, crumbs, dry, grated, plain",395,13.35,71.98,5.3
+ING095,169928,"Peaches, yellow, raw",39,0.91,9.54,0.25
+ING096,173414,"Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",403,22.87,3.37,33.31
+ING097,173418,"Cheese, cream",350,6.15,5.52,34.44
+ING098,171241,"Cheese, gouda",356,24.94,2.22,27.44
+ING099,173435,"Cheese, goat, soft type",264,18.52,0,21.08
+ING100,173420,"Cheese, feta",265,14.21,3.88,21.49
+ING101,168917,"Quinoa, cooked",120,4.4,21.3,1.92
+ING102,172113,"Ravioli, cheese with tomato sauce, frozen, not prepared, includes regular and light entrees",111,4.52,17.31,2.61
+ING103,170851,"Cheese, ricotta, whole milk",150,7.54,7.27,10.18
+ING104,169387,"Arugula, raw",25,2.58,3.65,0.66
+ING105,173468,"Salt, table",0,0,0,0
+ING106,175167,"Fish, salmon, Atlantic, farmed, raw",208,20.42,0,13.42
+ING107,170416,"Parsley, fresh",36,2.97,6.33,0.79
+ING108,170150,"Seeds, sesame seeds, whole, dried",573,17.73,23.45,49.67
+ING109,172475,"Tofu, raw, firm, prepared with calcium sulfate",144,17.27,2.78,8.72
+ING110,170457,"Tomatoes, red, ripe, raw, year round average",18,0.88,3.89,0.2
+ING111,173241,"Tortillas, ready-to-bake or -fry, corn, without added salt",222,5.7,46.6,2.5
+ING112,172644,"Veal, loin, chop, separable lean only, cooked, grilled",159,29.75,0.07,4.44
+ING113,173647,"Beverages, water, tap, drinking",0,0,0,0
