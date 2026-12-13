@@ -94,7 +94,7 @@ export function createMarkerAR(container, anchor, size, report) {
                   -r[2][0],  r[2][2],  r[2][1], -t[2], 0, 0, 0, 1);
         matrix.decompose(anchor.position, anchor.quaternion, anchor.scale);
         anchor.scale.setScalar(1.35 / size());
-        if (!anchor.visible) report("Toca num ingrediente para o separar. Toca novamente para o repor.");
+        if (!anchor.visible) report("Toca num ingrediente para ver os detalhes. Toca novamente para o repor.");
         anchor.visible = true;
         lastSeen = now;
       }

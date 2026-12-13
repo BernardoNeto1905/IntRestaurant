@@ -11,6 +11,7 @@ if (new URLSearchParams(window.location.search).get("debug") === "true") {
 }
 
 let dishes = [];
+let catalog;
 let selectedCategory = "Todos";
 let selectedDish = null;
 let closeDishViewer = null;
@@ -241,7 +242,11 @@ function renderIngredientControls() {
     item.type = "button";
     item.className = "ingredient-item";
     item.textContent = ingredient.name;
-    item.addEventListener("click", () => ingredient.toggle());
+    item.addEventListener("click", () => {
+      if (ingredientsButton.getAttribute("aria-expanded") === "true") ingredientsButton.click();
+      ingredient.inspect();
+      if (!modal.classList.contains("table-view")) viewer.scrollIntoView({ block: "nearest" });
+    });
     ingredientListElement.appendChild(item);
   });
 }
@@ -287,7 +292,7 @@ async function showDishModel(dish) {
     closeDishViewer = showDish3D(viewer, modelPath, ingredients => {
       currentIngredients = ingredients;
       renderIngredientControls();
-    }, report, enterTableView);
+    }, report, enterTableView, { dish, dishes, catalog });
     return;
   }
 
@@ -671,7 +676,7 @@ async function initializeMenu() {
     dishGrid.innerHTML =
       "<p class='loading-message'>A carregar o menu...</p>";
 
-    dishes = await loadMenuDataset();
+    ({ menu: dishes, catalog } = await loadMenuDataset());
 
     renderCategories();
     renderDishes();

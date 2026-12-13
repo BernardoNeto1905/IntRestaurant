@@ -253,11 +253,25 @@
 
           
         <section id="ingredient-controls" class="ingredient-controls hidden">
+          <div id="swap-panel" hidden>
+            <h3>Personalizar prato</h3>
+            <label>Trocar
+              <select id="swap-from"></select>
+            </label>
+            <label>Por
+              <select id="swap-to"></select>
+            </label>
+            <button type="button" id="swap-apply">Trocar ingrediente</button>
+            <p id="swap-summary" role="status"></p>
+            <button type="button" id="swap-reset" hidden>Repor receita original</button>
+          </div>
+
           <div class="ingredient-controls-heading">
             <h3>Separar ingredientes</h3>
             <span id="ingredient-count">0 ingredientes</span>
           </div>
 
+          <p class="ingredient-hint">Toca numa peça ou no nome para ver a nutrição e o stock.</p>
           <div class="explode-control">
             <label for="ingredient-explode">
               Nível de separação
