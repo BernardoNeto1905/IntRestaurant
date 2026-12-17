@@ -1131,7 +1131,7 @@ button.ingredient-item { color: inherit; font: inherit; cursor: pointer; min-hei
   padding: 10px 16px;
   border-radius: 24px;
   border: 1px solid #ffffff38;
-  background: #101510e8;
+  background: var(--ar-surface);
   color: white;
   font-weight: 600;
   font-family: inherit;
@@ -1158,7 +1158,7 @@ button.ingredient-item { color: inherit; font: inherit; cursor: pointer; min-hei
   font-size: 14px;
   text-align: center;
   color: white;
-  background: #101510cc;
+  background: var(--ar-surface);
 }
 .table-view #ar-ingredients,
 .table-view .ingredient-controls { pointer-events: auto; }
@@ -1169,7 +1169,7 @@ button.ingredient-item { color: inherit; font: inherit; cursor: pointer; min-hei
   max-height: min(42dvh, calc(100dvh - 210px));
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #191a17f5;
+  background: var(--ar-surface);
 }
 @media (max-height: 480px) {
   .table-view .modal-info { align-items: flex-end; }
@@ -1261,3 +1261,33 @@ button.ingredient-item { color: inherit; font: inherit; cursor: pointer; min-hei
   font-size: 23px;
   pointer-events: auto;
 }
+
+.modal.table-view {
+  --ar-surface: rgb(9 17 13 / 62%);
+}
+.table-view .food-bubble {
+  background: rgb(9 17 13 / 73%);
+}
+.table-view :is(.modal-close, #ar-ingredients, #ar-device-info, .ingredient-controls, .food-bubble) {
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  text-shadow: 0 1px 3px #0009;
+}
+.table-view .ingredient-controls { border-color: #ffffff47; }
+.table-view #swap-panel :is(select, button),
+.table-view #ingredients-reset,
+.table-view .ingredient-item {
+  background: rgb(8 14 10 / 28%);
+  border: 1px solid #ffffff59;
+  color: white;
+}
+.table-view #swap-panel select { color-scheme: dark; }
+.table-view #swap-panel :is(option, optgroup) { background: #20251f; }
+.table-view #swap-panel #swap-apply {
+  background: rgb(197 243 107 / 81%);
+  color: #10150b;
+  text-shadow: none;
+}
+.table-view :is(.ingredient-hint, .explode-labels, .ingredient-controls-heading span, .food-bubble small),
+.table-view #swap-panel label { color: #f5f7f4; }
+.table-view .food-pointer { opacity: .8; }
