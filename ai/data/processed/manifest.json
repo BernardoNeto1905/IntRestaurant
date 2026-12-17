@@ -1,0 +1,42 @@
+{
+  "assumptions": [
+    "As fontes são sintéticas e têm identificadores e períodos separados.",
+    "Não foi criada equivalência entre produtos do café e pratos SmartRest.",
+    "Linhas do café sem produto, quantidade ou data válidos são excluídas, sem imputação.",
+    "Dias sem linha válida são preenchidos com zero e assinalados como zero_assumed.",
+    "Dias afetados por transações sujas são assinalados como partial.",
+    "Preço, método de pagamento e localização não determinam a quantidade vendida."
+  ],
+  "cafe": {
+    "clean_transactions": 8215,
+    "daily_rows": 2920,
+    "input_rows": 10000,
+    "item_count": 8,
+    "quality_flags": {
+      "complete": 225,
+      "partial": 2683,
+      "zero_assumed": 12
+    },
+    "rejected_transactions": 1785,
+    "rejection_reasons": {
+      "invalid_date": 460,
+      "invalid_item": 969,
+      "invalid_quantity": 479
+    }
+  },
+  "combined_daily_rows": 10120,
+  "input_sha256": {
+    "dirty_cafe_sales.csv": "e223ddd46fa4d0f35260ac50b0d1af8d8810f5f03d604385afffcba2b2407ab8",
+    "dishes.csv": "30866890a44ce7d615be86bfb52565506a1fda934b36273fe508f98e8a1ab0ce",
+    "sales_history.csv": "17a01beffe2de0802991754502ba7d6795b879500efccea8795857ce409badf0"
+  },
+  "schema_version": 1,
+  "smartrest": {
+    "daily_rows": 7200,
+    "dish_count": 80,
+    "input_rows": 7200,
+    "quality_flags": {
+      "complete": 7200
+    }
+  }
+}

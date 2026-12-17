@@ -1,0 +1,81 @@
+﻿dish_id,dish_name,category,description,price_eur,estimated_kcal_per_serving,allergen_tags_estimated,availability_status,serving_size_description,image_path,model_3d_path,data_origin
+DISH001,Bruschetta de Tomate e Manjericão,Entradas,"Pão tostado com tomate, manjericão e azeite.",6.5,784,glúten,available,1 dose,/images/dishes/dish001.jpg,/models/dishes/dish001.glb,synthetic_demo
+DISH002,Cogumelos Recheados,Entradas,Cogumelos assados recheados com queijo e ervas.,7.2,803,leite,available,1 dose,/images/dishes/dish002.jpg,/models/dishes/dish002.glb,synthetic_demo
+DISH003,Camarão ao Alho,Entradas,"Camarão salteado com alho, limão e coentros.",11.5,679,crustáceos,available,1 dose,/images/dishes/dish003.jpg,/models/dishes/dish003.glb,synthetic_demo
+DISH004,Croquetes de Vitela,Entradas,Croquetes de vitela com molho de mostarda.,7.9,661,glúten;leite;ovo;mostarda,available,1 dose,/images/dishes/dish004.jpg,/models/dishes/dish004.glb,synthetic_demo
+DISH005,Sopa de Legumes,Entradas,Sopa de legumes da época.,4.8,795,,available,1 dose,/images/dishes/dish005.jpg,/models/dishes/dish005.glb,synthetic_demo
+DISH006,Salada Caprese,Entradas,"Tomate, mozzarella, manjericão e azeite.",8.5,320,leite,available,1 dose,/images/dishes/dish006.jpg,/models/dishes/dish006.glb,synthetic_demo
+DISH007,Pimentos Padrón,Entradas,Pimentos pequenos salteados com flor de sal.,6.0,864,,available,1 dose,/images/dishes/dish007.jpg,/models/dishes/dish007.glb,synthetic_demo
+DISH008,Tábua de Queijos,Entradas,Seleção de queijos com compota e tostas.,12.0,594,leite;glúten,available,1 dose,/images/dishes/dish008.jpg,/models/dishes/dish008.glb,synthetic_demo
+DISH009,Esparguete à Bolonhesa,Massas,Esparguete com molho de tomate e carne de vaca.,14.5,613,glúten;leite,available,1 dose,/images/dishes/dish009.jpg,/models/dishes/dish009.glb,synthetic_demo
+DISH010,Tagliatelle Carbonara,Massas,"Massa com molho cremoso, bacon e parmesão.",15.2,369,glúten;leite;ovo,available,1 dose,/images/dishes/dish010.jpg,/models/dishes/dish010.glb,synthetic_demo
+DISH011,Penne Arrabbiata,Massas,Penne com molho de tomate picante e alho.,12.8,532,glúten,available,1 dose,/images/dishes/dish011.jpg,/models/dishes/dish011.glb,synthetic_demo
+DISH012,Lasanha de Vegetais,Massas,Lasanha de legumes com molho bechamel.,13.9,382,glúten;leite,available,1 dose,/images/dishes/dish012.jpg,/models/dishes/dish012.glb,synthetic_demo
+DISH013,Ravioli de Ricotta e Espinafres,Massas,Ravioli recheado com ricotta e espinafres.,15.8,529,glúten;leite;ovo,available,1 dose,/images/dishes/dish013.jpg,/models/dishes/dish013.glb,synthetic_demo
+DISH014,Linguine de Camarão,Massas,"Linguine com camarão, alho e limão.",17.9,529,glúten;crustáceos,available,1 dose,/images/dishes/dish014.jpg,/models/dishes/dish014.glb,synthetic_demo
+DISH015,Pesto de Manjericão,Massas,Massa com pesto de manjericão e pinhões.,13.5,746,glúten;leite;frutos de casca rija,available,1 dose,/images/dishes/dish015.jpg,/models/dishes/dish015.glb,synthetic_demo
+DISH016,Macarrão Gratinado,Massas,Macarrão no forno com molho de queijo.,13.2,854,glúten;leite,available,1 dose,/images/dishes/dish016.jpg,/models/dishes/dish016.glb,synthetic_demo
+DISH017,Pizza Margherita,Pizzas,"Pizza com tomate, mozzarella e manjericão.",12.5,467,glúten;leite,available,1 dose,/images/dishes/dish017.jpg,/models/dishes/dish017.glb,synthetic_demo
+DISH018,Pizza Pepperoni,Pizzas,Pizza com mozzarella e pepperoni.,14.5,573,glúten;leite,available,1 dose,/images/dishes/dish018.jpg,/models/dishes/dish018.glb,synthetic_demo
+DISH019,Pizza Quatro Queijos,Pizzas,Pizza com mistura de quatro queijos.,15.5,569,glúten;leite,available,1 dose,/images/dishes/dish019.jpg,/models/dishes/dish019.glb,synthetic_demo
+DISH020,Pizza Vegetariana,Pizzas,Pizza com legumes grelhados e mozzarella.,14.0,337,glúten;leite,available,1 dose,/images/dishes/dish020.jpg,/models/dishes/dish020.glb,synthetic_demo
+DISH021,Pizza Fiambre e Cogumelos,Pizzas,"Pizza com fiambre, cogumelos e queijo.",14.5,552,glúten;leite,available,1 dose,/images/dishes/dish021.jpg,/models/dishes/dish021.glb,synthetic_demo
+DISH022,Pizza Atum e Cebola,Pizzas,"Pizza com atum, cebola e azeitonas.",15.0,667,glúten;peixe,available,1 dose,/images/dishes/dish022.jpg,/models/dishes/dish022.glb,synthetic_demo
+DISH023,Pizza BBQ de Frango,Pizzas,Pizza de frango com molho barbecue.,15.8,575,glúten;leite,available,1 dose,/images/dishes/dish023.jpg,/models/dishes/dish023.glb,synthetic_demo
+DISH024,Pizza Presunto e Rúcula,Pizzas,"Pizza com presunto, rúcula e parmesão.",16.5,841,glúten;leite,available,1 dose,/images/dishes/dish024.jpg,/models/dishes/dish024.glb,synthetic_demo
+DISH025,Bife da Vazia Grelhado,Carnes,Bife grelhado acompanhado de batata e salada.,19.5,819,,available,1 dose,/images/dishes/dish025.jpg,/models/dishes/dish025.glb,synthetic_demo
+DISH026,Frango Grelhado com Ervas,Carnes,Peito de frango grelhado com ervas e arroz.,15.5,466,,available,1 dose,/images/dishes/dish026.jpg,/models/dishes/dish026.glb,synthetic_demo
+DISH027,Lombo de Porco Assado,Carnes,Lombo assado com batata e alecrim.,16.5,785,,available,1 dose,/images/dishes/dish027.jpg,/models/dishes/dish027.glb,synthetic_demo
+DISH028,Hambúrguer Clássico,Carnes,"Hambúrguer de vaca com queijo, alface e tomate.",15.0,433,glúten;leite;ovo,available,1 dose,/images/dishes/dish028.jpg,/models/dishes/dish028.glb,synthetic_demo
+DISH029,Costeletas de Borrego,Carnes,Costeletas grelhadas com legumes assados.,21.0,519,,available,1 dose,/images/dishes/dish029.jpg,/models/dishes/dish029.glb,synthetic_demo
+DISH030,Peito de Pato com Laranja,Carnes,Peito de pato com molho de laranja e puré.,22.5,586,leite,available,1 dose,/images/dishes/dish030.jpg,/models/dishes/dish030.glb,synthetic_demo
+DISH031,Almôndegas de Vitela,Carnes,Almôndegas em molho de tomate com arroz.,16.0,278,ovo;glúten,available,1 dose,/images/dishes/dish031.jpg,/models/dishes/dish031.glb,synthetic_demo
+DISH032,Frango à Parmegiana,Carnes,Frango panado com tomate e queijo gratinado.,17.0,276,glúten;ovo;leite,available,1 dose,/images/dishes/dish032.jpg,/models/dishes/dish032.glb,synthetic_demo
+DISH033,Salmão Grelhado,Peixes,Salmão grelhado com legumes e limão.,19.0,375,peixe,available,1 dose,/images/dishes/dish033.jpg,/models/dishes/dish033.glb,synthetic_demo
+DISH034,Bacalhau à Brás,Peixes,"Bacalhau desfiado com batata, cebola e ovo.",17.5,801,peixe;ovo,available,1 dose,/images/dishes/dish034.jpg,/models/dishes/dish034.glb,synthetic_demo
+DISH035,Polvo à Lagareiro,Peixes,Polvo assado com batata e azeite.,23.0,676,moluscos,available,1 dose,/images/dishes/dish035.jpg,/models/dishes/dish035.glb,synthetic_demo
+DISH036,Dourada no Forno,Peixes,Dourada assada com batata e ervas.,18.5,284,peixe,available,1 dose,/images/dishes/dish036.jpg,/models/dishes/dish036.glb,synthetic_demo
+DISH037,Risotto de Camarão,Peixes,Arroz cremoso com camarão e parmesão.,18.0,380,crustáceos;leite,available,1 dose,/images/dishes/dish037.jpg,/models/dishes/dish037.glb,synthetic_demo
+DISH038,Atum Braseado,Peixes,Atum selado com sésamo e salada.,20.0,377,peixe;sésamo;soja,available,1 dose,/images/dishes/dish038.jpg,/models/dishes/dish038.glb,synthetic_demo
+DISH039,Filetes de Pescada,Peixes,Filetes panados com arroz de tomate.,15.5,744,peixe;glúten;ovo,available,1 dose,/images/dishes/dish039.jpg,/models/dishes/dish039.glb,synthetic_demo
+DISH040,Cataplana de Peixe,Peixes,Peixe e marisco com tomate e pimentos.,22.0,550,peixe;crustáceos;moluscos,available,1 dose,/images/dishes/dish040.jpg,/models/dishes/dish040.glb,synthetic_demo
+DISH041,Salada César de Frango,Saladas,"Alface, frango, croutons e molho César.",13.5,407,glúten;leite;ovo;peixe,available,1 dose,/images/dishes/dish041.jpg,/models/dishes/dish041.glb,synthetic_demo
+DISH042,Salada Grega,Saladas,"Tomate, pepino, feta, azeitonas e cebola.",12.0,538,leite,available,1 dose,/images/dishes/dish042.jpg,/models/dishes/dish042.glb,synthetic_demo
+DISH043,Salada de Quinoa,Saladas,"Quinoa com legumes, ervas e limão.",12.8,491,,available,1 dose,/images/dishes/dish043.jpg,/models/dishes/dish043.glb,synthetic_demo
+DISH044,Salada de Atum,Saladas,"Atum com ovo, feijão-verde e alface.",13.0,545,peixe;ovo,available,1 dose,/images/dishes/dish044.jpg,/models/dishes/dish044.glb,synthetic_demo
+DISH045,Salada de Queijo de Cabra,Saladas,"Folhas verdes, queijo de cabra e nozes.",13.2,593,leite;frutos de casca rija,available,1 dose,/images/dishes/dish045.jpg,/models/dishes/dish045.glb,synthetic_demo
+DISH046,Salada Mediterrânica,Saladas,"Legumes frescos, grão e queijo feta.",12.5,553,leite,available,1 dose,/images/dishes/dish046.jpg,/models/dishes/dish046.glb,synthetic_demo
+DISH047,Salada de Camarão e Manga,Saladas,"Camarão, manga e folhas verdes.",15.0,522,crustáceos,available,1 dose,/images/dishes/dish047.jpg,/models/dishes/dish047.glb,synthetic_demo
+DISH048,Salada de Bulgur,Saladas,"Bulgur com ervas, tomate e pepino.",11.8,356,glúten,available,1 dose,/images/dishes/dish048.jpg,/models/dishes/dish048.glb,synthetic_demo
+DISH049,Caril de Grão e Espinafres,Vegetarianos,Grão e espinafres num molho suave de caril.,13.5,513,,available,1 dose,/images/dishes/dish049.jpg,/models/dishes/dish049.glb,synthetic_demo
+DISH050,Hambúrguer de Feijão Preto,Vegetarianos,Hambúrguer vegetal com feijão preto e pão.,14.0,526,glúten,available,1 dose,/images/dishes/dish050.jpg,/models/dishes/dish050.glb,synthetic_demo
+DISH051,Risotto de Cogumelos,Vegetarianos,Arroz cremoso com cogumelos e parmesão.,15.0,573,leite,available,1 dose,/images/dishes/dish051.jpg,/models/dishes/dish051.glb,synthetic_demo
+DISH052,Beringela à Parmigiana,Vegetarianos,Beringela assada com tomate e queijo.,14.2,663,leite,available,1 dose,/images/dishes/dish052.jpg,/models/dishes/dish052.glb,synthetic_demo
+DISH053,Tofu Salteado,Vegetarianos,Tofu com legumes e molho de soja.,13.8,416,soja,available,1 dose,/images/dishes/dish053.jpg,/models/dishes/dish053.glb,synthetic_demo
+DISH054,Legumes no Forno,Vegetarianos,Seleção de legumes assados com ervas.,12.0,450,,available,1 dose,/images/dishes/dish054.jpg,/models/dishes/dish054.glb,synthetic_demo
+DISH055,Tacos de Feijão,Vegetarianos,"Tacos de feijão, milho e abacate.",13.2,762,,available,1 dose,/images/dishes/dish055.jpg,/models/dishes/dish055.glb,synthetic_demo
+DISH056,Couscous de Legumes,Vegetarianos,Couscous com legumes e grão.,12.8,384,glúten,available,1 dose,/images/dishes/dish056.jpg,/models/dishes/dish056.glb,synthetic_demo
+DISH057,Tiramisù,Sobremesas,Sobremesa italiana de café e mascarpone.,6.5,637,leite;ovo;glúten,available,1 dose,/images/dishes/dish057.jpg,/models/dishes/dish057.glb,synthetic_demo
+DISH058,Cheesecake de Frutos Vermelhos,Sobremesas,Cheesecake cremoso com frutos vermelhos.,6.8,469,leite;glúten,available,1 dose,/images/dishes/dish058.jpg,/models/dishes/dish058.glb,synthetic_demo
+DISH059,Mousse de Chocolate,Sobremesas,Mousse de chocolate e ovo.,5.8,743,leite;ovo,available,1 dose,/images/dishes/dish059.jpg,/models/dishes/dish059.glb,synthetic_demo
+DISH060,Panna Cotta,Sobremesas,Panna cotta de baunilha com frutos.,5.9,382,leite,available,1 dose,/images/dishes/dish060.jpg,/models/dishes/dish060.glb,synthetic_demo
+DISH061,Brownie de Chocolate,Sobremesas,Brownie de chocolate com nozes.,6.2,339,glúten;leite;ovo;frutos de casca rija,available,1 dose,/images/dishes/dish061.jpg,/models/dishes/dish061.glb,synthetic_demo
+DISH062,Crème Brûlée,Sobremesas,Creme de baunilha com açúcar caramelizado.,6.4,826,leite;ovo,available,1 dose,/images/dishes/dish062.jpg,/models/dishes/dish062.glb,synthetic_demo
+DISH063,Tarte de Maçã,Sobremesas,Tarte de maçã com canela.,5.8,323,glúten;leite,available,1 dose,/images/dishes/dish063.jpg,/models/dishes/dish063.glb,synthetic_demo
+DISH064,Gelado de Baunilha,Sobremesas,Gelado de baunilha servido com fruta.,4.5,763,leite,available,1 dose,/images/dishes/dish064.jpg,/models/dishes/dish064.glb,synthetic_demo
+DISH065,Limonada Natural,Bebidas,Limonada fresca preparada no momento.,3.5,754,,available,1 dose,/images/dishes/dish065.jpg,/models/dishes/dish065.glb,synthetic_demo
+DISH066,Sumo de Laranja Natural,Bebidas,Sumo de laranja espremido na hora.,4.0,366,,available,1 dose,/images/dishes/dish066.jpg,/models/dishes/dish066.glb,synthetic_demo
+DISH067,Chá Gelado de Pêssego,Bebidas,Chá preto frio com pêssego.,3.8,402,,available,1 dose,/images/dishes/dish067.jpg,/models/dishes/dish067.glb,synthetic_demo
+DISH068,Smoothie de Frutos Vermelhos,Bebidas,Batido de frutos vermelhos e iogurte.,5.5,651,leite,available,1 dose,/images/dishes/dish068.jpg,/models/dishes/dish068.glb,synthetic_demo
+DISH069,Água Aromatizada,Bebidas,"Água com pepino, limão e hortelã.",2.5,810,,available,1 dose,/images/dishes/dish069.jpg,/models/dishes/dish069.glb,synthetic_demo
+DISH070,Café Expresso,Bebidas,Café expresso.,1.5,857,,available,1 dose,/images/dishes/dish070.jpg,/models/dishes/dish070.glb,synthetic_demo
+DISH071,Chocolate Quente,Bebidas,Bebida quente de chocolate e leite.,3.8,348,leite,available,1 dose,/images/dishes/dish071.jpg,/models/dishes/dish071.glb,synthetic_demo
+DISH072,Batido de Banana,Bebidas,"Batido de banana, leite e mel.",4.8,557,leite,available,1 dose,/images/dishes/dish072.jpg,/models/dishes/dish072.glb,synthetic_demo
+DISH073,Batatas Fritas,Acompanhamentos,Batatas fritas douradas.,4.0,340,,available,1 dose,/images/dishes/dish073.jpg,/models/dishes/dish073.glb,synthetic_demo
+DISH074,Arroz de Legumes,Acompanhamentos,Arroz soltinho com legumes.,4.5,584,,available,1 dose,/images/dishes/dish074.jpg,/models/dishes/dish074.glb,synthetic_demo
+DISH075,Legumes Salteados,Acompanhamentos,Mistura de legumes salteados.,5.0,748,,available,1 dose,/images/dishes/dish075.jpg,/models/dishes/dish075.glb,synthetic_demo
+DISH076,Purê de Batata,Acompanhamentos,Puré cremoso de batata.,4.5,854,leite,available,1 dose,/images/dishes/dish076.jpg,/models/dishes/dish076.glb,synthetic_demo
+DISH077,Salada Simples,Acompanhamentos,Salada fresca de alface e tomate.,4.0,579,,available,1 dose,/images/dishes/dish077.jpg,/models/dishes/dish077.glb,synthetic_demo
+DISH078,Batata-doce Assada,Acompanhamentos,Batata-doce assada com ervas.,4.8,835,,available,1 dose,/images/dishes/dish078.jpg,/models/dishes/dish078.glb,synthetic_demo
+DISH079,Milho Grelhado,Acompanhamentos,Espiga de milho grelhada.,4.0,337,leite,available,1 dose,/images/dishes/dish079.jpg,/models/dishes/dish079.glb,synthetic_demo
+DISH080,Pão de Alho,Acompanhamentos,Pão tostado com alho e azeite.,4.5,751,glúten,available,1 dose,/images/dishes/dish080.jpg,/models/dishes/dish080.glb,synthetic_demo

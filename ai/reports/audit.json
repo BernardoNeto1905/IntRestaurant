@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-12-15",
+  "cafe": {
+    "columns": [
+      "Transaction ID",
+      "Item",
+      "Quantity",
+      "Price Per Unit",
+      "Total Spent",
+      "Payment Method",
+      "Location",
+      "Transaction Date"
+    ],
+    "days_with_valid_date": 365,
+    "duplicate_transaction_ids": 0,
+    "excluded_from_quantity_series": 1785,
+    "financial_mismatches": 0,
+    "financial_rows_checked": 8544,
+    "invalid_or_missing_by_column": {
+      "Item": 969,
+      "Location": 3961,
+      "Payment Method": 3178,
+      "Price Per Unit": 533,
+      "Quantity": 479,
+      "Total Spent": 502,
+      "Transaction Date": 460
+    },
+    "limitations": [
+      "Conjunto sintético, concebido para limpeza; não constitui vendas reais.",
+      "Registos sem data válida não podem ser atribuídos a um dia.",
+      "Registos sem produto ou quantidade válidos não entram nas séries de quantidades.",
+      "Preço, pagamento e localização não são necessários para prever quantidade nesta etapa."
+    ],
+    "path": "C:\\Universidade\\MEI\\1sem\\RVA\\SmartRest\\ai\\data\\raw\\cafe\\dirty_cafe_sales.csv",
+    "rows": 10000,
+    "sha256": "e223ddd46fa4d0f35260ac50b0d1af8d8810f5f03d604385afffcba2b2407ab8",
+    "source": "cafe_dirty_synthetic",
+    "usable_for_quantity_series": 8215,
+    "usable_items": {
+      "Cake": 1037,
+      "Coffee": 1065,
+      "Cookie": 986,
+      "Juice": 1079,
+      "Salad": 1048,
+      "Sandwich": 1016,
+      "Smoothie": 1007,
+      "Tea": 977
+    },
+    "valid_date_max": "2023-12-31",
+    "valid_date_min": "2023-01-01"
+  },
+  "integration_decision": "Unir por esquema e proveniência; não concatenar produtos do café com pratos SmartRest como se fossem a mesma série ou o mesmo estabelecimento.",
+  "schema_version": 1,
+  "smartrest": {
+    "as_of": "2026-12-15",
+    "dish_count": 80,
+    "expired_batches_as_of": 118,
+    "files": {
+      "data_dictionary.csv": {
+        "rows": 56,
+        "sha256": "c8274f790a04650bcdbc31d1023f5552474d9fc6f3f7b9fc7cb009f348e1ded5"
+      },
+      "dish_assets.csv": {
+        "rows": 80,
+        "sha256": "2c11c803d1c97297a2131e0ed8cd40f24e8d7c929f8f40b3246d1337b345c109"
+      },
+      "dish_ingredients.csv": {
+        "rows": 342,
+        "sha256": "aafa104745aac2a47ac71df82832f6ab226c9a59b364cca666b683f5816626c7"
+      },
+      "dishes.csv": {
+        "rows": 80,
+        "sha256": "30866890a44ce7d615be86bfb52565506a1fda934b36273fe508f98e8a1ab0ce"
+      },
+      "ingredient_batches.csv": {
+        "rows": 226,
+        "sha256": "c6203f02c30446234415197e128036dfe0e70d164f55213de7b702fb127ca552"
+      },
+      "ingredients.csv": {
+        "rows": 113,
+        "sha256": "fc0b42f81f02187cc9dcea430ba4f71ddab091b0ca946d790f22789f27fbeba1"
+      },
+      "inventory.csv": {
+        "rows": 113,
+        "sha256": "a75f9ab410b25d5cefd2ffd74c00bc89bad1bc54403d395671aa30b8eca73ee7"
+      },
+      "nutrition_usda.csv": {
+        "rows": 107,
+        "sha256": "155d744fdfd7caa8abf9187c09c1600f479d8124f4bc1516db7fe343efc44ab0"
+      },
+      "sales_history.csv": {
+        "rows": 7200,
+        "sha256": "17a01beffe2de0802991754502ba7d6795b879500efccea8795857ce409badf0"
+      }
+    },
+    "ingredient_count": 113,
+    "inventory_batch_quantity_mismatches": 0,
+    "inventory_snapshot_dates": [
+      "2026-12-02"
+    ],
+    "limitations": [
+      "Todos os registos de vendas e de catálogo são de demonstração sintética.",
+      "O inventário é uma fotografia datada; a validade atual requer um estado operacional atualizado.",
+      "O CSV de inventário soma os lotes, inclusive os que já expiraram após a fotografia."
+    ],
+    "orphan_recipe_dishes": 0,
+    "orphan_recipe_ingredients": 0,
+    "orphan_sales": 0,
+    "recipe_unit_mismatches": 0,
+    "sales_date_max": "2026-12-02",
+    "sales_date_min": "2026-09-04",
+    "sales_days": 90,
+    "source": "smartrest_synthetic_demo"
+  }
+}
